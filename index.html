@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MBTI 行为细节融合测评 · 16型人格深度图谱</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --md-surface: #F7F8FC;
+      --md-surface-container-lowest: #FFFFFF;
+      --md-surface-container-low: #F1F4FB;
+      --md-surface-container: #E9EEF8;
+      --md-surface-container-high: #E0E6F3;
+      --md-surface-container-highest: #D7DFEE;
+
+      --md-on-surface: #181C25;
+      --md-on-surface-variant: #444B5C;
+      --md-outline: #747B8E;
+      --md-outline-variant: #C5CBD9;
+
+      --md-primary: #3755A6;
+      --md-on-primary: #FFFFFF;
+      --md-primary-container: #DAE2FF;
+      --md-on-primary-container: #001849;
+
+      --md-secondary-container: #E1E5F9;
+      --md-on-secondary-container: #181F36;
+
+      --md-tertiary: #8E4378;
+      --md-tertiary-container: #FFD8EE;
+      --md-on-tertiary-container: #3B002D;
+
+      --grp-analysts: #7B4BB7;
+      --grp-analysts-bg: #F1E8FF;
+      --grp-analysts-on: #2D1057;
+
+      --grp-diplomats: #2D8A5B;
+      --grp-diplomats-bg: #DFF6E9;
+      --grp-diplomats-on: #093820;
+
+      --grp-sentinels: #2B729E;
+      --grp-sentinels-bg: #DFF1FC;
+      --grp-sentinels-on: #082F49;
+
+      --grp-explorers: #C68A15;
+      --grp-explorers-bg: #FFF3D4;
+      --grp-explorers-on: #3E2700;
+
+      --agree: #2D8A5B;
+      --disagree: #7B4BB7;
+      --neutral-dot: #9AA2B4;
+
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --smooth: cubic-bezier(0.2, 0, 0, 1);
+      --shape-xl: 32px;
+      --shape-lg: 24px;
+      --shape-pill: 9999px;
+      --font-sans: 'Plus Jakarta Sans', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --md-surface: #11131A;
+      --md-surface-container-lowest: #171A23;
+      --md-surface-container-low: #1B1F2A;
+      --md-surface-container: #222735;
+      --md-surface-container-high: #2A3040;
+      --md-surface-container-highest: #343B4E;
+
+      --md-on-surface: #E4E7F2;
+      --md-on-surface-variant: #B8C0D4;
+      --md-outline: #8D95A8;
+      --md-outline-variant: #3D4456;
+
+      --md-primary: #B2C5FF;
+      --md-on-primary: #062875;
+      --md-primary-container: #1F3D8D;
+      --md-on-primary-container: #DAE2FF;
+
+      --md-secondary-container: #2D334A;
+      --md-on-secondary-container: #DDE2F9;
+
+      --md-tertiary: #FFB0E2;
+      --md-tertiary-container: #6E285B;
+      --md-on-tertiary-container: #FFD8EE;
+
+      --grp-analysts: #CFA6FF;
+      --grp-analysts-bg: #37205C;
+      --grp-analysts-on: #F1E8FF;
+
+      --grp-diplomats: #6EE0A4;
+      --grp-diplomats-bg: #13412B;
+      --grp-diplomats-on: #DFF6E9;
+
+      --grp-sentinels: #7CC8F8;
+      --grp-sentinels-bg: #133952;
+      --grp-sentinels-on: #DFF1FC;
+
+      --grp-explorers: #F6C55C;
+      --grp-explorers-bg: #4B3507;
+      --grp-explorers-on: #FFF3D4;
+
+      --agree: #6EE0A4;
+      --disagree: #CFA6FF;
+      --neutral-dot: #6F778B;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+    }
+    button, a, input, [role="button"], .mode-card, .grp-card, .likert-btn, .beh-opt, .sheet-dot, .atlas-card, .chip-btn, .toggle-pill {
+      outline: none !important;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+    }
+    button, [role="button"], .mode-card, .grp-card, .likert-btn, .beh-opt, .sheet-dot, .atlas-card, .chip-btn, .toggle-pill {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    *:focus, *:active, *:focus-visible {
+      outline: none !important;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--md-surface);
+      color: var(--md-on-surface);
+      line-height: 1.6;
+      min-height: 100vh;
+      transition: background-color 0.3s var(--smooth), color 0.3s var(--smooth);
+      -webkit-font-smoothing: antialiased;
+    }
+    .hidden { display: none !important; }
+
+    /* TOP BAR */
+    .top-bar-wrap { position: sticky; top: 12px; z-index: 60; max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+    .top-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      background: color-mix(in srgb, var(--md-surface-container-lowest) 88%, transparent);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border: 1px solid color-mix(in srgb, var(--md-outline-variant) 55%, transparent);
+      border-radius: var(--shape-pill); padding: 8px 12px 8px 18px;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 0.98rem;
+      cursor: pointer; border: none; background: transparent; color: var(--md-on-surface); font-family: inherit;
+    }
+    .brand-mark { width: 32px; height: 32px; border-radius: 12px; background: var(--md-primary); color: var(--md-on-primary); display: grid; place-items: center; font-weight: 900; font-size: 0.86rem; transform: rotate(-6deg); transition: transform 0.35s var(--spring); }
+    .brand:hover .brand-mark { transform: rotate(0deg) scale(1.06); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .pill-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      border: none; border-radius: var(--shape-pill); padding: 9px 18px;
+      font-family: inherit; font-size: 0.86rem; font-weight: 700; cursor: pointer;
+      transition: transform 0.25s var(--spring), background-color 0.2s, box-shadow 0.2s;
+      white-space: nowrap;
+    }
+    .pill-btn:hover { transform: translateY(-1px); }
+    .pill-btn:active { transform: scale(0.97); }
+    .pill-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+    .pill-btn.primary { background: var(--md-primary); color: var(--md-on-primary); box-shadow: 0 4px 16px color-mix(in srgb, var(--md-primary) 28%, transparent); }
+    .pill-btn.tonal { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
+    .pill-btn.outlined { background: transparent; color: var(--md-on-surface); border: 1px solid var(--md-outline-variant); }
+    .pill-btn.lg { padding: 14px 28px; font-size: 1rem; }
+
+    .icon-btn {
+      width: 38px; height: 38px; border-radius: var(--shape-pill); border: none;
+      background: var(--md-surface-container); color: var(--md-on-surface);
+      display: grid; place-items: center; cursor: pointer; transition: transform 0.25s var(--spring);
+    }
+    .icon-btn:hover { background: var(--md-surface-container-high); transform: scale(1.06); }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 24px 16px 88px; }
+
+    /* LANDING */
+    .hero-grid { display: grid; grid-template-columns: 1.12fr 0.95fr; gap: 20px; margin-bottom: 24px; }
+    .hero-card {
+      background: var(--md-surface-container-lowest); border-radius: var(--shape-xl); padding: 30px;
+      border: 1px solid color-mix(in srgb, var(--md-outline-variant) 42%, transparent);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+    }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .m3-badge {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 13px;
+      border-radius: var(--shape-pill); font-size: 0.78rem; font-weight: 700;
+      background: var(--md-primary-container); color: var(--md-on-primary-container);
+    }
+    .m3-badge.tertiary { background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); }
+    .hero-title { font-size: clamp(1.65rem, 3vw, 2.35rem); font-weight: 900; line-height: 1.18; letter-spacing: -0.03em; }
+    .hero-sub { color: var(--md-on-surface-variant); font-size: 0.92rem; margin-top: 6px; }
+
+    .hero-svg-box {
+      width: 100%; border-radius: 22px; background: var(--md-surface-container-low); padding: 14px;
+      border: 1px solid color-mix(in srgb, var(--md-outline-variant) 35%, transparent);
+    }
+    .hero-svg-box svg { width: 100%; height: auto; display: block; }
+
+    .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .stat-tile { background: var(--md-surface-container-low); border-radius: 18px; padding: 12px 14px; text-align: center; }
+    .stat-val { font-size: 1.55rem; font-weight: 900; color: var(--md-primary); line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .stat-lbl { font-size: 0.75rem; color: var(--md-on-surface-variant); font-weight: 700; margin-top: 3px; }
+
+    .setup-card {
+      background: var(--md-surface-container-low); border-radius: var(--shape-xl); padding: 26px;
+      border: 1px solid color-mix(in srgb, var(--md-outline-variant) 42%, transparent);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .setup-card h2 { font-size: 1.1rem; font-weight: 800; }
+    .mode-stack { display: grid; gap: 9px; }
+    .mode-card {
+      width: 100%; text-align: left; padding: 13px 15px; border-radius: 20px; border: 2px solid transparent;
+      background: var(--md-surface-container-lowest); color: var(--md-on-surface); font-family: inherit;
+      cursor: pointer; transition: all 0.28s var(--spring); display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .mode-card:hover { transform: translateY(-1px); }
+    .mode-card.selected { border-color: var(--md-primary); background: var(--md-primary-container); color: var(--md-on-primary-container); border-radius: 14px; }
+    .mode-title { font-weight: 800; font-size: 0.92rem; }
+    .mode-desc { font-size: 0.78rem; opacity: 0.82; margin-top: 2px; }
+    .mode-pill { flex-shrink: 0; padding: 4px 11px; border-radius: var(--shape-pill); font-size: 0.76rem; font-weight: 800; background: color-mix(in srgb, currentColor 12%, transparent); }
+
+    .start-row { display: flex; gap: 10px; margin-top: auto; padding-top: 4px; flex-wrap: wrap; }
+    .start-row .pill-btn.primary { flex: 1; min-width: 170px; }
+
+    .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 26px 0 14px; flex-wrap: wrap; }
+    .sec-head h2 { font-size: 1.15rem; font-weight: 800; }
+    .sec-head span { font-size: 0.82rem; color: var(--md-on-surface-variant); }
+
+    .group-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .grp-card {
+      border-radius: var(--shape-lg); padding: 18px; border: 1px solid color-mix(in srgb, var(--md-outline-variant) 40%, transparent);
+      background: var(--md-surface-container-lowest); cursor: pointer; transition: transform 0.28s var(--spring), box-shadow 0.25s;
+      display: flex; flex-direction: column; gap: 8px; text-align: left; font-family: inherit; color: var(--md-on-surface);
+    }
+    .grp-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06); }
+    .grp-tag { display: inline-flex; width: fit-content; padding: 4px 11px; border-radius: var(--shape-pill); font-size: 0.75rem; font-weight: 800; }
+    .grp-codes { font-size: 0.8rem; font-weight: 800; opacity: 0.86; letter-spacing: 0.02em; }
+    .grp-desc { font-size: 0.78rem; color: var(--md-on-surface-variant); line-height: 1.45; }
+
+    /* QUIZ STAGE */
+    .quiz-shell { max-width: 820px; margin: 0 auto; }
+    .quiz-top-card {
+      background: var(--md-surface-container-lowest); border-radius: var(--shape-lg); padding: 16px 20px;
+      border: 1px solid color-mix(in srgb, var(--md-outline-variant) 42%, transparent); margin-bottom: 16px;
+    }
+    .quiz-top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .quiz-counter { font-weight: 800; font-size: 0.9rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .toggle-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: var(--shape-pill);
+      border: 1px solid var(--md-outline-variant); background: var(--md-surface-container-low);
+      color: var(--md-on-surface-variant); font-family: inherit; font-size: 0.76rem; font-weight: 700; cursor: pointer;
+    }
+    .toggle-pill.on { background: var(--md-primary-container); color: var(--md-on-primary-container); border-color: transparent; }
+    .prog-track { height: 9px; border-radius: var(--shape-pill); background: var(--md-surface-container-high); overflow: hidden; }
+    .prog-fill { height: 100%; border-radius: var(--shape-pill); background: var(--md-primary); transition: width 0.35s var(--spring); }
+
+    .q-card {
+      background: var(--md-surface-container-lowest); border-radius: var(--shape-xl); padding: 28px;
+      border: 1px solid color-mix(in srgb, var(--md-outline-variant) 42%, transparent);
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.04); display: flex; flex-direction: column; gap: 20px;
+    }
+    .q-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .scene-pill {
+      display: inline-flex; align-items: center; gap: 7px; padding: 6px 13px; border-radius: var(--shape-pill);
+      font-size: 0.8rem; font-weight: 800; background: var(--md-surface-container); color: var(--md-on-surface);
+    }
+    .q-text { font-size: 1.12rem; font-weight: 800; line-height: 1.55; }
+
+    @keyframes qSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .q-card.anim-in { animation: qSlideIn 0.22s var(--smooth); }
+
+    .setup-perks {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 2px;
+    }
+    .perk-pill {
+      background: var(--md-surface-container-lowest); border-radius: 14px; padding: 10px 8px;
+      text-align: center; font-size: 0.74rem; font-weight: 700; color: var(--md-on-surface-variant);
+      border: 1px solid color-mix(in srgb, var(--md-outline-variant) 35%, transparent);
+    }
+    .perk-pill strong { display: block; color: var(--md-on-surface); font-size: 0.8rem; margin-bottom: 2px; }
+
+    /* 7-POINT LIKERT SCALE (16Personalities-inspired M3E) */
+    .likert-wrap {
+      background: var(--md-surface-container-low); border-radius: 24px; padding: 22px 18px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .likert-ends-row {
+      display: flex; align-items: center; justify-content: space-between; padding: 0 4px;
+    }
+    .likert-end { font-size: 0.84rem; font-weight: 800; flex-shrink: 0; }
+    .likert-end.agree { color: var(--agree); }
+    .likert-end.disagree { color: var(--disagree); }
+    .likert-dots {
+      display: flex; align-items: center; justify-content: space-between; gap: clamp(6px, 2vw, 18px); width: 100%; max-width: 460px; margin: 0 auto;
+    }
+    .likert-btn {
+      border-radius: 50%; background: transparent; cursor: pointer; display: grid; place-items: center;
+      transition: transform 0.24s var(--spring), background-color 0.2s, border-color 0.2s;
+      border-style: solid; border-width: 3px; flex-shrink: 0;
+    }
+    .likert-btn:hover { transform: scale(1.12); }
+    .likert-btn.sz-lg { width: 52px; height: 52px; }
+    .likert-btn.sz-md { width: 42px; height: 42px; }
+    .likert-btn.sz-sm { width: 34px; height: 34px; }
+    .likert-btn.sz-xs { width: 28px; height: 28px; }
+    .likert-btn.c-agree { border-color: var(--agree); }
+    .likert-btn.c-neutral { border-color: var(--neutral-dot); }
+    .likert-btn.c-disagree { border-color: var(--disagree); }
+    .likert-btn.selected.c-agree { background: var(--agree); transform: scale(1.12); }
+    .likert-btn.selected.c-neutral { background: var(--neutral-dot); transform: scale(1.12); }
+    .likert-btn.selected.c-disagree { background: var(--disagree); transform: scale(1.12); }
+    .likert-btn.selected::after {
+      content: ""; width: 10px; height: 10px; border-radius: 50%; background: #FFFFFF; display: block;
+    }
+    .likert-caption { text-align: center; font-size: 0.82rem; font-weight: 700; color: var(--md-on-surface-variant); min-height: 22px; }
+
+    /* BEHAVIORAL OPTIONS */
+    .beh-stack { display: grid; gap: 10px; }
+    .beh-opt {
+      width: 100%; text-align: left; display: flex; align-items: flex-start; gap: 12px;
+      padding: 15px 16px; border-radius: 20px; border: 2px solid color-mix(in srgb, var(--md-outline-variant) 45%, transparent);
+      background: var(--md-surface-container-low); color: var(--md-on-surface); font-family: inherit;
+      font-size: 0.94rem; font-weight: 600; line-height: 1.5; cursor: pointer; transition: all 0.24s var(--spring);
+    }
+    .beh-opt:hover { background: var(--md-surface-container); transform: translateX(3px); }
+    .beh-opt.selected {
+      background: var(--md-primary-container); color: var(--md-on-primary-container);
+      border-color: var(--md-primary); border-radius: 14px;
+    }
+    .beh-letter {
+      flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%;
+      background: var(--md-surface-container-highest); color: var(--md-on-surface);
+      display: grid; place-items: center; font-size: 0.8rem; font-weight: 800; margin-top: 1px;
+    }
+    .beh-opt.selected .beh-letter { background: var(--md-primary); color: var(--md-on-primary); }
+
+    .quiz-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+    .sheet-box { margin-top: 16px; background: var(--md-surface-container-low); border-radius: 22px; padding: 14px 16px; }
+    .sheet-title { font-size: 0.78rem; font-weight: 700; color: var(--md-on-surface-variant); margin-bottom: 8px; display: flex; justify-content: space-between; }
+    .sheet-dots { display: flex; flex-wrap: wrap; gap: 6px; }
+    .sheet-dot {
+      width: 30px; height: 30px; border-radius: 9px; border: 1px solid color-mix(in srgb, var(--md-outline-variant) 55%, transparent);
+      background: var(--md-surface-container-lowest); color: var(--md-on-surface-variant);
+      font-family: inherit; font-size: 0.75rem; font-weight: 800; cursor: pointer; transition: all 0.2s var(--spring);
+    }
+    .sheet-dot.answered { background: var(--md-primary-container); color: var(--md-on-primary-container); border-color: transparent; }
+    .sheet-dot.current { background: var(--md-primary); color: var(--md-on-primary); border-radius: 50%; transform: scale(1.08); }
+
+    /* RESULTS */
+    .res-hero {
+      border-radius: var(--shape-xl); padding: 28px; margin-bottom: 20px;
+      display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 20px; align-items: center;
+      border: 1px solid color-mix(in srgb, var(--md-outline-variant) 40%, transparent);
+    }
+    .res-code { font-size: clamp(2.6rem, 5vw, 3.8rem); font-weight: 900; line-height: 1; letter-spacing: -0.04em; }
+    .res-name { font-size: 1.45rem; font-weight: 900; margin-top: 6px; }
+    .res-tagline { font-size: 0.94rem; opacity: 0.9; margin-top: 8px; max-width: 540px; }
+    .res-avatar { display: flex; justify-content: center; }
+    .res-avatar svg { width: 170px; height: 170px; display: block; }
+
+    .res-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 18px; margin-bottom: 20px; }
+    .panel-card {
+      background: var(--md-surface-container-lowest); border-radius: var(--shape-xl); padding: 24px;
+      border: 1px solid color-mix(in srgb, var(--md-outline-variant) 42%, transparent);
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .panel-card h3 { font-size: 1.04rem; font-weight: 800; }
+
+    .axis-list { display: grid; gap: 15px; }
+    .axis-item { display: flex; flex-direction: column; gap: 6px; }
+    .axis-labels { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 800; }
+    .axis-track {
+      position: relative; height: 12px; border-radius: var(--shape-pill);
+      background: var(--md-surface-container-high); overflow: hidden;
+    }
+    .axis-fill { position: absolute; top: 0; bottom: 0; border-radius: var(--shape-pill); transition: width 0.5s var(--spring); }
+    .axis-sub { font-size: 0.75rem; color: var(--md-on-surface-variant); display: flex; justify-content: space-between; }
+
+    .habit-list { display: grid; gap: 10px; }
+    .habit-item {
+      background: var(--md-surface-container-low); border-radius: 16px; padding: 12px 14px;
+      font-size: 0.88rem; font-weight: 600; display: flex; gap: 10px; align-items: flex-start;
+    }
+    .habit-num {
+      flex-shrink: 0; width: 24px; height: 24px; border-radius: 8px; background: var(--md-primary-container);
+      color: var(--md-on-primary-container); display: grid; place-items: center; font-size: 0.75rem; font-weight: 900;
+    }
+
+    .conf-badge {
+      display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px;
+      border-radius: var(--shape-pill); font-size: 0.72rem; font-weight: 800;
+      background: var(--md-surface-container); color: var(--md-on-surface);
+    }
+    .conf-badge.high { background: var(--grp-diplomats-bg); color: var(--grp-diplomats-on); }
+    .conf-badge.mid { background: var(--grp-explorers-bg); color: var(--grp-explorers-on); }
+    .conf-badge.low { background: var(--md-primary-container); color: var(--md-on-primary-container); }
+    .conf-summary-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+    }
+    .conf-kpi {
+      background: var(--md-surface-container-low); border-radius: 16px; padding: 12px; text-align: center;
+    }
+    .conf-kpi-val { font-size: 1.35rem; font-weight: 900; color: var(--md-primary); line-height: 1.1; }
+    .conf-kpi-lbl { font-size: 0.72rem; color: var(--md-on-surface-variant); font-weight: 700; margin-top: 4px; }
+    .consistency-box {
+      background: var(--md-surface-container-low); border-radius: 18px; padding: 14px 16px;
+      font-size: 0.86rem; line-height: 1.55; color: var(--md-on-surface-variant);
+    }
+    .consistency-box strong { color: var(--md-on-surface); }
+
+    .fn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .fn-row { background: var(--md-surface-container-low); border-radius: 14px; padding: 9px 12px; display: flex; flex-direction: column; gap: 5px; }
+    .fn-top { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 800; }
+    .fn-bar { height: 6px; border-radius: var(--shape-pill); background: var(--md-surface-container-highest); overflow: hidden; }
+    .fn-fill { height: 100%; border-radius: var(--shape-pill); background: var(--md-primary); }
+
+    .two-col-mini { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .mini-box { background: var(--md-surface-container-low); border-radius: 18px; padding: 14px; }
+    .mini-box h4 { font-size: 0.84rem; font-weight: 800; margin-bottom: 8px; }
+    .mini-box ul { padding-left: 16px; font-size: 0.82rem; color: var(--md-on-surface-variant); display: grid; gap: 5px; }
+
+    /* ATLAS */
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .chip-btn {
+      padding: 8px 15px; border-radius: var(--shape-pill); border: 1px solid color-mix(in srgb, var(--md-outline-variant) 55%, transparent);
+      background: var(--md-surface-container-lowest); color: var(--md-on-surface); font-family: inherit;
+      font-size: 0.82rem; font-weight: 800; cursor: pointer; transition: all 0.22s var(--spring);
+    }
+    .chip-btn.active { background: var(--md-primary); color: var(--md-on-primary); border-color: transparent; border-radius: 12px; }
+    .atlas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 255px), 1fr)); gap: 14px; }
+    .atlas-card {
+      background: var(--md-surface-container-lowest); border-radius: var(--shape-lg); padding: 18px;
+      border: 1px solid color-mix(in srgb, var(--md-outline-variant) 42%, transparent);
+      display: flex; flex-direction: column; gap: 10px; cursor: pointer; transition: transform 0.24s var(--spring);
+      text-align: left; font-family: inherit; color: var(--md-on-surface);
+    }
+    .atlas-card:hover { transform: translateY(-3px); }
+    .atlas-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .atlas-code { font-size: 1.25rem; font-weight: 900; }
+    .atlas-habits-preview { font-size: 0.78rem; color: var(--md-on-surface-variant); line-height: 1.48; }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(10, 14, 24, 0.52); backdrop-filter: blur(6px);
+      display: grid; place-items: center; padding: 16px; z-index: 120;
+    }
+    .modal-card {
+      width: 100%; max-width: 560px; max-height: 86vh; overflow-y: auto;
+      background: var(--md-surface-container-lowest); border-radius: var(--shape-xl); padding: 24px;
+      border: 1px solid color-mix(in srgb, var(--md-outline-variant) 45%, transparent);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: var(--md-on-surface); color: var(--md-surface); padding: 10px 20px;
+      border-radius: var(--shape-pill); font-size: 0.84rem; font-weight: 700; opacity: 0;
+      pointer-events: none; transition: all 0.28s var(--spring); z-index: 140;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 900px) {
+      .hero-grid, .res-hero, .res-grid { grid-template-columns: 1fr; }
+      .group-grid { grid-template-columns: repeat(2, 1fr); }
+      .two-col-mini { grid-template-columns: 1fr; }
+      .q-card, .hero-card { padding: 20px 16px; }
+    }
+    .axis-track::after {
+      content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px;
+      background: color-mix(in srgb, var(--md-surface-container-lowest) 85%, transparent);
+      transform: translateX(-50%); z-index: 2; pointer-events: none;
+    }
+    .sheet-toggle-btn {
+      border: none; background: transparent; color: var(--md-primary); font-family: inherit;
+      font-size: 0.78rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+    }
+    @media (max-width: 520px) {
+      .likert-btn.sz-lg { width: 40px; height: 40px; }
+      .likert-btn.sz-md { width: 34px; height: 34px; }
+      .likert-btn.sz-sm { width: 28px; height: 28px; }
+      .likert-btn.sz-xs { width: 24px; height: 24px; }
+      .setup-perks { grid-template-columns: 1fr; }
+      .fn-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar-wrap">
+    <header class="top-bar">
+      <button class="brand" id="brandBtn" type="button">
+        <span class="brand-mark" aria-hidden="true">16</span>
+        <span>MBTI 行为细节测评</span>
+      </button>
+      <div class="nav-actions">
+        <button class="pill-btn tonal" id="navHomeBtn" type="button">首页</button>
+        <button class="pill-btn outlined" id="navAtlasBtn" type="button">16 型图鉴</button>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深浅主题" title="切换主题">
+          <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </header>
+  </div>
+
+  <main class="container">
+    <!-- HOME VIEW -->
+    <section id="viewHome">
+      <div class="hero-grid">
+        <div class="hero-card">
+          <div class="badge-row">
+            <span class="m3-badge">完整 60 题经典五维量表</span>
+            <span class="m3-badge tertiary">+ 40 题行为细节 & 置信度评估</span>
+          </div>
+          <div>
+            <h1 class="hero-title">不只问“你觉得自己像谁”，更看“你平时会干什么”</h1>
+            <p class="hero-sub">涵盖对标 16Personalities 架构的完整 60 题五维 7 级量表，额外补充 40 题日常行为细节，交卷后输出五维光谱、判定置信度与自评反差报告。</p>
+          </div>
+          <div class="hero-svg-box">
+            <svg viewBox="0 0 540 104" role="img" aria-label="四大阵营与双轨题库示意">
+              <rect x="6" y="10" width="122" height="84" rx="18" fill="var(--grp-analysts-bg)"/>
+              <polygon points="67,22 83,50 51,50" fill="var(--grp-analysts)"/>
+              <circle cx="67" cy="40" r="5" fill="var(--grp-analysts-bg)"/>
+              <text x="67" y="72" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--grp-analysts-on)">分析家 · NT</text>
+              <text x="67" y="86" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--grp-analysts-on)" opacity="0.78">INTJ INTP ENTJ ENTP</text>
+
+              <rect x="141" y="10" width="122" height="84" rx="18" fill="var(--grp-diplomats-bg)"/>
+              <circle cx="195" cy="36" r="12" fill="var(--grp-diplomats)" opacity="0.85"/>
+              <circle cx="209" cy="36" r="12" fill="var(--grp-diplomats)" opacity="0.5"/>
+              <text x="202" y="72" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--grp-diplomats-on)">外交家 · NF</text>
+              <text x="202" y="86" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--grp-diplomats-on)" opacity="0.78">INFJ INFP ENFJ ENFP</text>
+
+              <rect x="276" y="10" width="122" height="84" rx="18" fill="var(--grp-sentinels-bg)"/>
+              <rect x="323" y="23" width="28" height="26" rx="7" fill="var(--grp-sentinels)"/>
+              <path d="M331 36 L336 41 L344 31" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="337" y="72" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--grp-sentinels-on)">守卫者 · SJ</text>
+              <text x="337" y="86" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--grp-sentinels-on)" opacity="0.78">ISTJ ISFJ ESTJ ESFJ</text>
+
+              <rect x="411" y="10" width="122" height="84" rx="18" fill="var(--grp-explorers-bg)"/>
+              <path d="M472 22 L477 33 L489 35 L480 43 L482 54 L472 48 L462 54 L464 43 L455 35 L467 33 Z" fill="var(--grp-explorers)"/>
+              <text x="472" y="72" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--grp-explorers-on)">探索者 · SP</text>
+              <text x="472" y="86" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--grp-explorers-on)" opacity="0.78">ISTP ISFP ESTP ESFP</text>
+            </svg>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-tile"><div class="stat-val">100 题</div><div class="stat-lbl">60 经典量表 + 40 细节题</div></div>
+            <div class="stat-tile"><div class="stat-val">5 维 + 8 功</div><div class="stat-lbl">五维光谱与荣格认知栈</div></div>
+            <div class="stat-tile"><div class="stat-val">置信度</div><div class="stat-lbl">极化度 · 一致性 · 样本量</div></div>
+          </div>
+        </div>
+
+        <div class="setup-card">
+          <h2>选择测评模式</h2>
+          <div class="mode-stack" id="modeStack">
+            <button class="mode-card selected" data-mode="full" type="button">
+              <div>
+                <div class="mode-title">100 题完整全库版（推荐）</div>
+                <div class="mode-desc">完整 60 题五维 7 级量表 + 40 题真实行为细节，最高判定置信度</div>
+              </div>
+              <span class="mode-pill">100 题</span>
+            </button>
+            <button class="mode-card" data-mode="scale60" type="button">
+              <div>
+                <div class="mode-title">60 题经典量表版</div>
+                <div class="mode-desc">对标 16Personalities 完整 60 题规格，每维 12 题平衡正反向测评</div>
+              </div>
+              <span class="mode-pill">60 题</span>
+            </button>
+            <button class="mode-card" data-mode="hybrid" type="button">
+              <div>
+                <div class="mode-title">40 题双轨快速版</div>
+                <div class="mode-desc">20 题经典量表 + 20 题生活细节，快速体验“自评 vs 行为反差”</div>
+              </div>
+              <span class="mode-pill">40 题</span>
+            </button>
+            <button class="mode-card" data-mode="behavior" type="button">
+              <div>
+                <div class="mode-title">25 题纯行为细节版</div>
+                <div class="mode-desc">跳过抽象自评，直接用 25 个日常微习惯反推人格</div>
+              </div>
+              <span class="mode-pill">25 题</span>
+            </button>
+          </div>
+          <div class="setup-perks">
+            <div class="perk-pill"><strong>量化置信度</strong>含边缘邻近型提示</div>
+            <div class="perk-pill"><strong>反差体检</strong>对比自评与真习惯</div>
+            <div class="perk-pill"><strong>交卷评分</strong>全程无剧透可跳题</div>
+          </div>
+          <div class="start-row">
+            <button class="pill-btn primary lg" id="startTestBtn" type="button">开始测试 →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h2>四大阵营 · 16 型人格速览</h2>
+        <span>点击任意阵营查看全部具体行为特征</span>
+      </div>
+      <div class="group-grid" id="homeGroupGrid"></div>
+    </section>
+
+    <!-- QUIZ VIEW -->
+    <section id="viewQuiz" class="hidden">
+      <div class="quiz-shell">
+        <div class="quiz-top-card">
+          <div class="quiz-top-row">
+            <div class="quiz-counter">
+              <span id="quizModeLabel">双轨融合测评</span>
+              <span class="m3-badge" id="quizStepBadge">1 / 40</span>
+              <span class="m3-badge tertiary" id="quizModuleBadge">经典量表</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <button class="toggle-pill on" id="autoNextBtn" type="button">选完自动下一题：开</button>
+              <button class="pill-btn outlined" id="quitQuizBtn" type="button" style="padding:6px 13px;font-size:0.78rem;">退出</button>
+            </div>
+          </div>
+          <div class="prog-track"><div class="prog-fill" id="quizProgFill" style="width:0%"></div></div>
+        </div>
+
+        <div class="q-card" id="quizStage"></div>
+
+        <div class="quiz-nav">
+          <button class="pill-btn outlined" id="prevQBtn" type="button">← 上一题</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="pill-btn tonal" id="nextQBtn" type="button">下一题 →</button>
+            <button class="pill-btn primary hidden" id="submitQuizBtn" type="button">提交并生成人格报告</button>
+          </div>
+        </div>
+
+        <div class="sheet-box">
+          <div class="sheet-title" style="margin-bottom:0;">
+            <button type="button" class="sheet-toggle-btn" id="toggleSheetBtn">展开答题卡 ▾</button>
+            <span id="answeredCountLabel">已答 0 / 40</span>
+          </div>
+          <div class="sheet-dots hidden" id="sheetDots" style="margin-top:10px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULT VIEW -->
+    <section id="viewResult" class="hidden"></section>
+
+    <!-- ATLAS VIEW -->
+    <section id="viewAtlas" class="hidden">
+      <div class="sec-head" style="margin-top:4px;">
+        <h2>16 型人格行为细节图鉴</h2>
+        <span>参考 16Personalities 分类与美国样本频率（1,110 万次测试），附各型日常高频小事</span>
+      </div>
+      <div class="filter-row" id="atlasFilters">
+        <button class="chip-btn active" data-group="all" type="button">全部 16 型</button>
+        <button class="chip-btn" data-group="analysts" type="button">分析家 · NT</button>
+        <button class="chip-btn" data-group="diplomats" type="button">外交家 · NF</button>
+        <button class="chip-btn" data-group="sentinels" type="button">守卫者 · SJ</button>
+        <button class="chip-btn" data-group="explorers" type="button">探索者 · SP</button>
+      </div>
+      <div class="atlas-grid" id="atlasGrid"></div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop hidden" id="typeModal">
+    <div class="modal-card" id="typeModalBody"></div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const DATA = {"scale": [{"id": "S01", "axis": "EI", "dir": 1, "tag": "社交主动", "text": "在陌生的聚会或活动上，你经常会主动开启话题并结交新朋友。"}, {"id": "S02", "axis": "EI", "dir": -1, "tag": "精力恢复", "text": "哪怕刚刚参加完一场非常开心的聚会，回家后你也迫切需要一段完全独处的安静时间来“回血”。"}, {"id": "S03", "axis": "EI", "dir": 1, "tag": "人群能量", "text": "和一群人热热闹闹地头脑风暴，比一个人安静思考更能让你兴奋起来。"}, {"id": "S04", "axis": "EI", "dir": -1, "tag": "深度对话", "text": "比起和很多人寒暄闲聊，你更偏爱只和一两个熟人进行长时间的一对一深谈。"}, {"id": "S05", "axis": "EI", "dir": 1, "tag": "表达节奏", "text": "很多时候你是在“边说边想”的过程中把自己的观点理顺的，而不是在脑子里打好腹稿再开口。"}, {"id": "S06", "axis": "EI", "dir": -1, "tag": "焦点回避", "text": "你通常尽量避免成为众人瞩目的焦点，被突然点名发言会让你明显消耗精力。"}, {"id": "S07", "axis": "EI", "dir": 1, "tag": "电话偏好", "text": "有事需要沟通时，比起反复打字发消息，你更喜欢直接打电话或当面聊清楚。"}, {"id": "S08", "axis": "EI", "dir": -1, "tag": "社交边界", "text": "如果你的整个周末都没有任何社交安排，只待在家里做自己的事，你会觉得非常惬意而不是孤单。"}, {"id": "S09", "axis": "NS", "dir": 1, "tag": "抽象探索", "text": "你非常喜欢探索陌生的理论、隐喻和“如果世界是另一种规则会怎样”的假设性问题。"}, {"id": "S10", "axis": "NS", "dir": -1, "tag": "具体实证", "text": "比起宏大的概念和抽象推演，你更信任亲眼看到的事实、具体的数据和可落地的方法。"}, {"id": "S11", "axis": "NS", "dir": 1, "tag": "未来联想", "text": "在做一件事时，你的注意力常常自然地跳到它未来的各种可能性与潜在趋势上，而不是眼前的细节。"}, {"id": "S12", "axis": "NS", "dir": -1, "tag": "传统经验", "text": "如果有经过验证、成熟稳妥的做法，你更倾向于沿用它，而不是为了“好玩”或“创新”去推倒重来。"}, {"id": "S13", "axis": "NS", "dir": 1, "tag": "脑内漫游", "text": "你经常在发呆、走路或听人讲话时陷入深度白日梦，思绪从一个点跳跃到很远的另一个点。"}, {"id": "S14", "axis": "NS", "dir": -1, "tag": "感官当下", "text": "你对周围环境的具体变化（如房间的摆设、食物的味道、别人的穿搭细节）通常很敏锐。"}, {"id": "S15", "axis": "NS", "dir": 1, "tag": "隐含意义", "text": "看电影、读书或听人说话时，你总忍不住去挖掘背后的隐藏隐喻、潜台词或底层规律。"}, {"id": "S16", "axis": "NS", "dir": -1, "tag": "循序渐进", "text": "学习一项新技能时，你更喜欢一步一步清晰的示范与实操，而不是只听一个大概框架就自己摸索。"}, {"id": "S17", "axis": "TF", "dir": 1, "tag": "客观逻辑", "text": "在做重要决定时，你不容易被诉诸情感的论点所左右，逻辑是否自洽比情绪感受更重要。"}, {"id": "S18", "axis": "TF", "dir": -1, "tag": "共情优先", "text": "即便某个方案在效率上是最优的，如果它会让身边的人感到受伤或不被尊重，你也会犹豫甚至放弃。"}, {"id": "S19", "axis": "TF", "dir": 1, "tag": "直言纠错", "text": "你认为指出朋友想法中的明显漏洞才是真正的负责任，即使这会让对方当下有点不舒服。"}, {"id": "S20", "axis": "TF", "dir": -1, "tag": "氛围感知", "text": "走进一个房间或群聊时，你很快就能敏锐察觉到空气中的情绪张力和谁此刻心情不太好。"}, {"id": "S21", "axis": "TF", "dir": 1, "tag": "规则公正", "text": "比起“看在交情和苦衷的份上网开一面”，你更认可对所有人都一视同仁的客观标准。"}, {"id": "S22", "axis": "TF", "dir": -1, "tag": "价值共鸣", "text": "选择工作、合作对象或作品时，它是否符合你内心深处的价值观与温度，往往比性价比更关键。"}, {"id": "S23", "axis": "TF", "dir": 1, "tag": "冷静抽离", "text": "发生激烈争吵时，你能很快从情绪里抽离出来，像旁观者一样分析双方到底在争什么、谁的论据更站得住脚。"}, {"id": "S24", "axis": "TF", "dir": -1, "tag": "情绪感染", "text": "看到别人难过、受委屈，或者看一部动情的电影时，你的情绪很容易被迅速带入其中。"}, {"id": "S25", "axis": "JP", "dir": 1, "tag": "提前规划", "text": "你喜欢把日程、清单和重要事项提前安排妥当，不确定性太高会让你感到心里不踏实。"}, {"id": "S26", "axis": "JP", "dir": -1, "tag": "截止压力", "text": "你在应对截止日期时常常拖到最后阶段才爆发效率，或者觉得严格按时间表执行非常束缚。"}, {"id": "S27", "axis": "JP", "dir": 1, "tag": "先苦后甜", "text": "你习惯先把该做的正事彻底收尾，然后再心安理得地去放松娱乐。"}, {"id": "S28", "axis": "JP", "dir": -1, "tag": "保留余地", "text": "你更喜欢把选择权留到最后一刻，因为你觉得中途随时可能出现更好玩、更合适的新机会。"}, {"id": "S29", "axis": "JP", "dir": 1, "tag": "秩序井然", "text": "你的工作区、文件目录或生活物品大多有固定归位，乱糟糟的环境会明显拉低你的效率。"}, {"id": "S30", "axis": "JP", "dir": -1, "tag": "灵光一现", "text": "你常常同时开好几个兴趣或任务坑，跟着当下的灵感和状态切换，而不是死磕完一个再开下一个。"}, {"id": "S31", "axis": "JP", "dir": 1, "tag": "快速定案", "text": "一旦收集了足够的信息，你倾向于尽快拍板定案，讨厌一件事情一直悬而未决。"}, {"id": "S32", "axis": "JP", "dir": -1, "tag": "计划可变", "text": "即便提前做好了计划，如果当天突然有了别的心血来潮的想法，你也毫不介意推翻重来。"}, {"id": "S33", "axis": "AT", "dir": 1, "tag": "内心安定", "text": "面对突发变故或高压局面时，你很少感到慌乱或长时间的不安。"}, {"id": "S34", "axis": "AT", "dir": -1, "tag": "自我苛求", "text": "在生活的大多数领域，你对自身表现的要求近乎苛刻，总觉得自己还能做得更好。"}, {"id": "S35", "axis": "AT", "dir": 1, "tag": "翻篇能力", "text": "做完一个决定之后，你很少反复后悔或整晚纠结“刚才要是选另一个就好了”。"}, {"id": "S36", "axis": "AT", "dir": -1, "tag": "在意评价", "text": "别人一句无心的评价或冷淡的回复，可能会在你脑海里盘旋很久，让你怀疑自己是不是哪里没做好。"}, {"id": "S37", "axis": "AT", "dir": 1, "tag": "抗压底气", "text": "即使手头的事情暂时没有把握，你内心深处依然相信自己总能找到办法把局面稳住。"}, {"id": "S38", "axis": "AT", "dir": -1, "tag": "情绪起伏", "text": "你的情绪状态比较容易受到当天小插曲的影响，有时会在短时间内从干劲满满跌到自我怀疑。"}, {"id": "S39", "axis": "AT", "dir": 1, "tag": "坦然接纳", "text": "当别人指出你的失误时，你通常能坦然接受并修正，不太会因此产生强烈的羞耻感或防御情绪。"}, {"id": "S40", "axis": "AT", "dir": -1, "tag": "未雨绸缪", "text": "就算事情进展很顺利，你脑子里也常常会自动冒出各种“万一出岔子怎么办”的担忧。"}, {"id": "S41", "axis": "EI", "dir": 1, "tag": "集体活动", "text": "相比独自完成一项爱好，你更享受报名社团、组队活动或和大家一起玩。"}, {"id": "S42", "axis": "EI", "dir": -1, "tag": "安静氛围", "text": "在嘈杂、人声鼎沸的餐厅或酒吧里待太久，会让你迅速感到烦躁和透支。"}, {"id": "S43", "axis": "EI", "dir": 1, "tag": "主动破冰", "text": "在刚加入的新团队或新班级里，你通常很快就能和周围的人打成一片。"}, {"id": "S44", "axis": "EI", "dir": -1, "tag": "低频联系", "text": "即使和很好的朋友几周不联系，你也觉得很正常，不需要频繁聊天维系关系。"}, {"id": "S45", "axis": "NS", "dir": 1, "tag": "艺术思辨", "text": "逛美术馆、听音乐或读小说时，你很容易沉浸在作品背后抽象的象征与情绪意境里。"}, {"id": "S46", "axis": "NS", "dir": -1, "tag": "务实导向", "text": "你对那些“听起来很高大上、但短期内看不到实际用处”的纯理论讨论兴趣不大。"}, {"id": "S47", "axis": "NS", "dir": 1, "tag": "脑洞推演", "text": "你经常思考人类未来的演化、科技如何重塑社会这类宏大而遥远的议题。"}, {"id": "S48", "axis": "NS", "dir": -1, "tag": "现实细节", "text": "比起畅想遥远的蓝图，你更愿意把精力花在把眼前具体的一件小事做到位。"}, {"id": "S49", "axis": "TF", "dir": 1, "tag": "真理优先", "text": "在讨论分歧时，你认为“弄清谁对谁错”比“照顾每个人的面子”更重要。"}, {"id": "S50", "axis": "TF", "dir": -1, "tag": "避免冲突", "text": "只要不是原则性大错，你通常会为了维护关系和谐而主动退让或缓和语气。"}, {"id": "S51", "axis": "TF", "dir": 1, "tag": "理性择业", "text": "评估一份工作或合作机会时，发展空间、回报与逻辑可行性比“氛围暖不暖”更重要。"}, {"id": "S52", "axis": "TF", "dir": -1, "tag": "体察细微", "text": "朋友哪怕只是回消息慢了一点或少发了一个表情，你也能敏锐感觉到对方可能心情不佳。"}, {"id": "S53", "axis": "JP", "dir": 1, "tag": "备用方案", "text": "重要出行或关键任务前，你习惯提前想好备用方案，以防突发状况打乱节奏。"}, {"id": "S54", "axis": "JP", "dir": -1, "tag": "随性探索", "text": "把休息日或旅行按小时排满行程会让你觉得像在上班，你更喜欢走到哪算哪。"}, {"id": "S55", "axis": "JP", "dir": 1, "tag": "按表推进", "text": "你习惯用待办清单、日历提醒或固定作息来把每天的时间安排得清清楚楚。"}, {"id": "S56", "axis": "JP", "dir": -1, "tag": "弹性节奏", "text": "你的工作和生活节奏更多取决于当下的状态与灵感，而不是一成不变的固定作息。"}, {"id": "S57", "axis": "AT", "dir": 1, "tag": "情绪平稳", "text": "身边的人通常觉得你心态很稳，极少因为小事陷入焦虑、急躁或情绪失控。"}, {"id": "S58", "axis": "AT", "dir": -1, "tag": "反复复盘", "text": "哪怕事情已经过去好几天，你仍可能突然想起自己当时的某个小失误而感到尴尬懊恼。"}, {"id": "S59", "axis": "AT", "dir": 1, "tag": "不惧批评", "text": "别人不认同你的想法时，你不太容易因此怀疑自己的整体价值或能力。"}, {"id": "S60", "axis": "AT", "dir": -1, "tag": "渴望认可", "text": "你内心比较在意自己在重要的人或群体眼中的形象，担心让别人失望。"}], "behavior": [{"id": "B01", "axis": "EI", "scene": "周五晚上被放鸽子", "icon": "home", "prompt": "原本约好周五晚上和朋友聚餐，临下班前对方发消息说临时加班去不了了。你看到消息的【第一瞬间】真实反应是？", "options": [{"label": "暗自狂喜：终于可以名正言顺回家躺平、点外卖看剧享受独处了", "weights": {"EI": -3, "JP": -1}, "fn": "Si"}, {"label": "松了口气：顺手把今晚原本没空做的个人计划或小项目提前做掉", "weights": {"EI": -2, "JP": 2}, "fn": "Ni"}, {"label": "有点扫兴：马上翻通讯录或群聊问问还有谁今晚有空出来吃", "weights": {"EI": 3, "JP": -1}, "fn": "Se"}, {"label": "一边关心对方加班辛不辛苦，一边顺便把改约的下次时间定下来", "weights": {"EI": 2, "TF": -1, "JP": 1}, "fn": "Fe"}]}, {"id": "B02", "axis": "EI", "scene": "微信群聊日常", "icon": "chat", "prompt": "一个 20 多人的兴趣群或同事群里正在热火朝天地聊一个你刚好懂的话题，但没人 @ 你，你通常会干什么？", "options": [{"label": "直接冲进去接梗、发表看法，顺便把话题推向更热闹的方向", "weights": {"EI": 3}, "fn": "Ne"}, {"label": "看两眼如果有人说错了关键事实，简短丢一句精准补充就撤", "weights": {"EI": -1, "TF": 2}, "fn": "Ti"}, {"label": "全程潜水吃瓜，心里已经编好了三段吐槽，但最后一条都没发出去", "weights": {"EI": -3, "NS": 1}, "fn": "Fi"}, {"label": "给聊得好的几条消息点个表情或拍一拍，保持礼貌存在感但不抢话", "weights": {"EI": -1, "TF": -2}, "fn": "Fe"}]}, {"id": "B03", "axis": "EI", "scene": "电梯里遇到半熟人", "icon": "users", "prompt": "在公司楼下或小区电梯里，遇到一个认识但平时几乎不深聊的人，接下来 30 秒你的真实动作是？", "options": [{"label": "自然地找个天气、穿搭、午饭或最近热点聊两句，气氛不能冷", "weights": {"EI": 3, "TF": -1}, "fn": "Fe"}, {"label": "微笑点头打个招呼，然后默默盯住楼层数字或低头看手机", "weights": {"EI": -3}, "fn": "Si"}, {"label": "如果想到一件刚好能互通有无的实用信息就聊两句，没有就保持礼貌沉默", "weights": {"EI": -1, "TF": 1}, "fn": "Te"}, {"label": "突然抛出一句意想不到的幽默调侃，把尴尬变成轻松一笑", "weights": {"EI": 2, "NS": 1}, "fn": "Ne"}]}, {"id": "B04", "axis": "EI", "scene": "新环境破冰瞬间", "icon": "compass", "prompt": "你独自参加一个线下工作坊或桌游局，提前 10 分钟到场，屋里已经有三三两两在聊天的陌生人，你会怎么做？", "options": [{"label": "挑一个看起来最角落、靠墙或靠出口的位置坐下，戴耳机或刷手机等开场", "weights": {"EI": -3}, "fn": "Ni"}, {"label": "先观察每个人说话的方式和场内布局，等主持人统一破冰再开口", "weights": {"EI": -2, "NS": 1}, "fn": "Ti"}, {"label": "自然地凑到聊得最开心的一桌旁边听两句，顺势自我介绍加入他们", "weights": {"EI": 3}, "fn": "Se"}, {"label": "看到另一个同样落单的人，主动过去搭话照顾对方，顺便一起聊开", "weights": {"EI": 2, "TF": -2}, "fn": "Fe"}]}, {"id": "B05", "axis": "EI", "scene": "手机未读消息处理", "icon": "phone", "prompt": "忙完一阵拿起手机，发现有 5 条不同朋友发来的日常闲聊消息（非紧急工作），你的典型习惯是？", "options": [{"label": "立刻挨个秒回，甚至顺手拉个语音聊上十分钟", "weights": {"EI": 3}, "fn": "Se"}, {"label": "在通知栏偷偷预览完内容，决定等晚上心态充好电再一次性认真回复", "weights": {"EI": -3, "JP": -1}, "fn": "Fi"}, {"label": "先把需要给明确答复的几条高效回完，纯闲聊的先放着", "weights": {"EI": -1, "TF": 2, "JP": 1}, "fn": "Te"}, {"label": "虽然有点累，但怕对方觉得被冷落，还是会尽快回一句带表情的温暖回复", "weights": {"EI": 1, "TF": -2, "AT": -1}, "fn": "Fe"}]}, {"id": "B06", "axis": "EI", "scene": "遇到超级开心的大好事", "icon": "spark", "prompt": "你刚收到一个梦寐以求的好消息（比如升职、中奖、作品爆了），你最先做的动作通常是？", "options": [{"label": "马上发朋友圈/群里或者连打几个电话，恨不得让所有熟人一起分享喜悦", "weights": {"EI": 3}, "fn": "Fe"}, {"label": "只私聊发给最核心的 1～2 个挚友，完全不想在公开圈子张扬", "weights": {"EI": -2, "TF": -1}, "fn": "Fi"}, {"label": "自己悄悄乐一会儿，然后立刻开始盘算这件事带来的下一步规划", "weights": {"EI": -2, "JP": 2, "TF": 1}, "fn": "Ni"}, {"label": "当下立刻拉身边最近的人去吃顿好的或喝一杯直接庆祝", "weights": {"EI": 2, "NS": -1}, "fn": "Se"}]}, {"id": "B07", "axis": "EI", "scene": "高强度社交后的状态", "icon": "battery", "prompt": "连续两天参加婚礼、团建或漫展这种高密度人群活动后，周日晚上你的真实体感是？", "options": [{"label": "像手机电量只剩 1%，连说话都嫌费劲，必须关门静音谁也别理我", "weights": {"EI": -3}, "fn": "Si"}, {"label": "身体累但精神还很亢奋，还在群里狂发照片复盘刚才谁干了什么糗事", "weights": {"EI": 3}, "fn": "Se"}, {"label": "表面看着累，其实脑子里正兴奋地复盘这两天观察到的人际细节和奇思妙想", "weights": {"EI": -2, "NS": 2}, "fn": "Ni"}, {"label": "只要同行的都是喜欢的人，就不觉得耗电，反而觉得心里暖暖的很充实", "weights": {"EI": 2, "TF": -2}, "fn": "Fe"}]}, {"id": "B08", "axis": "EI", "scene": "卡壳时的思考姿势", "icon": "bulb", "prompt": "遇到一个棘手的人生选择或工作难题卡壳了，哪种方式最容易让你突然想通？", "options": [{"label": "拉着一个懂行的朋友聊半小时，聊着聊着嘴里自己就把答案说出来了", "weights": {"EI": 3, "NS": 1}, "fn": "Ne"}, {"label": "一个人关掉所有通知，在备忘录、纸上或散步时安静拆解，别人在旁边反而打断思路", "weights": {"EI": -3, "TF": 1}, "fn": "Ti"}, {"label": "找两三个不同立场的人分别打听一圈，综合大家的实际经验拍板", "weights": {"EI": 2, "NS": -1}, "fn": "Te"}, {"label": "洗个热水澡或睡前放空时，直觉突然像闪电一样把整件事串起来", "weights": {"EI": -2, "NS": 2}, "fn": "Ni"}]}, {"id": "B09", "axis": "NS", "scene": "组装家具或新设备", "icon": "wrench", "prompt": "网购了一件需要自己组装的柜子或一台功能复杂的新数码设备，拆开箱子后你的真实习惯是？", "options": [{"label": "先把所有零件按说明书编号摆整齐清点一遍，再严格按第 1 步到最后一步来", "weights": {"NS": -3, "JP": 2}, "fn": "Si"}, {"label": "扫一眼成品大图，大致懂了结构原理就直接凭直觉开拧，装错再拆", "weights": {"NS": 2, "JP": -2}, "fn": "Ne"}, {"label": "说明书放一边，直接上手摸索每个接口和卡扣的手感，边试边搞懂", "weights": {"NS": -2, "JP": -2}, "fn": "Se"}, {"label": "先在脑子里把整套结构逻辑推演一遍，顺便吐槽这产品设计得不够合理", "weights": {"NS": 3, "TF": 1}, "fn": "Ti"}]}, {"id": "B10", "axis": "NS", "scene": "看完一部好电影散场", "icon": "film", "prompt": "和朋友刚看完一部口碑很好的电影走出影院，你最先脱口而出的通常是哪类评价？", "options": [{"label": "“那个镜头里的钟表其实隐喻了主角的宿命，如果结局反过来拍会更炸裂！”", "weights": {"NS": 3}, "fn": "Ni"}, {"label": "“男女主演技太稳了，那个雨夜追车戏的打光和音效细节做得真扎实。”", "weights": {"NS": -3}, "fn": "Se"}, {"label": "“前面埋的伏笔其实和某个历史事件/哲学悖论很像，我突然联想到另一个故事……”", "weights": {"NS": 3, "JP": -1}, "fn": "Ne"}, {"label": "“整体节奏挺流畅，不过中间有两处时间线和道具穿帮了，不太符合常识。”", "weights": {"NS": -2, "TF": 2}, "fn": "Si"}]}, {"id": "B11", "axis": "NS", "scene": "去常去的餐厅点菜", "icon": "utensils", "prompt": "走进一家你去过五六次的餐厅，服务员递来菜单，发现右上角贴着一张“主厨新出猎奇限定菜”，你会怎么点？", "options": [{"label": "直接点上次吃过最稳、最合胃口的那两道招牌菜，不想踩雷", "weights": {"NS": -3, "JP": 1}, "fn": "Si"}, {"label": "眼睛一亮直接点限定新品，哪怕可能踩雷也好奇它到底是什么味", "weights": {"NS": 2, "JP": -2}, "fn": "Ne"}, {"label": "先问清楚新品具体用了什么食材、辣不辣、怎么做的，确认靠谱再点", "weights": {"NS": -2, "TF": 1}, "fn": "Se"}, {"label": "一边点新品，一边脑补这菜名和搭配背后的灵感来源", "weights": {"NS": 3}, "fn": "Ni"}]}, {"id": "B12", "axis": "NS", "scene": "手机备忘录里存了什么", "icon": "note", "prompt": "现在立刻打开你手机里的“备忘录 / 笔记软件”，里面占比最高的内容更接近哪一种？", "options": [{"label": "各种半夜突然冒出来的奇思妙想、脑洞金句、世界观碎片或人生感悟", "weights": {"NS": 3, "JP": -1}, "fn": "Ne"}, {"label": "购物清单、待办事项、账号密码、体检数据、快递单号等实用生活记录", "weights": {"NS": -3, "JP": 2}, "fn": "Si"}, {"label": "成体系的知识框架、复盘模型、项目结构图或长期目标推演", "weights": {"NS": 2, "JP": 2, "TF": 1}, "fn": "Ni"}, {"label": "几乎不怎么记备忘录，想吃什么想买什么记个店名截图就完事", "weights": {"NS": -2, "JP": -2}, "fn": "Se"}]}, {"id": "B13", "axis": "NS", "scene": "给别人指路或讲一件事", "icon": "map", "prompt": "朋友问你“上周那件事怎么回事”或者“怎么去那家店”，你讲出来的风格更像哪一种？", "options": [{"label": "按时间先后或路口地标一步步讲清楚：红绿灯右转 200 米看到蓝色招牌", "weights": {"NS": -3}, "fn": "Si"}, {"label": "先用一句话概括底层逻辑或核心主题，中间穿插好几个形象的比喻", "weights": {"NS": 3}, "fn": "Ni"}, {"label": "讲着讲着容易发散出三四个支线彩蛋，最后自己笑场“哎我刚才说到哪了？”", "weights": {"NS": 3, "JP": -2}, "fn": "Ne"}, {"label": "直接发定位截图或带你走一遍，觉得干讲抽象方向不如看实景快", "weights": {"NS": -2, "TF": 1}, "fn": "Se"}]}, {"id": "B14", "axis": "NS", "scene": "排队或坐地铁发呆时", "icon": "brain", "prompt": "手机没电了，你还要坐 20 分钟地铁，这 20 分钟里你的大脑大概率在干什么？", "options": [{"label": "开启庞大的脑内剧场：推演五年后的自己、构思一个科幻设定或复盘某个社会规律", "weights": {"NS": 3}, "fn": "Ni"}, {"label": "观察车厢里乘客的穿搭、表情、广告牌细节，或者盘算晚上吃什么、家里缺什么日用品", "weights": {"NS": -3}, "fn": "Se"}, {"label": "从一个小细节（比如地铁线路图）一路联想到十万八千里之外的奇怪问题", "weights": {"NS": 3, "JP": -1}, "fn": "Ne"}, {"label": "把今天已经做完和接下来要办的具体事项按顺序在脑子里过一遍", "weights": {"NS": -2, "JP": 2}, "fn": "Si"}]}, {"id": "B15", "axis": "NS", "scene": "听别人分享创业/新点子", "icon": "rocket", "prompt": "朋友兴致勃勃地给你讲一个听起来很宏大的新点子，你脑子里【第一个】跳出来的念头是？", "options": [{"label": "“这方向有意思！如果再结合 XX 技术或另一种商业模式，还能裂变成……”", "weights": {"NS": 3, "EI": 1}, "fn": "Ne"}, {"label": "“第一批客户从哪来？成本多少？下周第一步具体干什么？”", "weights": {"NS": -3, "TF": 2}, "fn": "Te"}, {"label": "“这事踩中了未来三年的大趋势，但核心护城河和终局形态得先想透。”", "weights": {"NS": 3, "TF": 1}, "fn": "Ni"}, {"label": "“听起来不错，但之前某某做过类似的踩过坑，实际落地没那么容易。”", "weights": {"NS": -3, "JP": 1}, "fn": "Si"}]}, {"id": "B16", "axis": "NS", "scene": "买衣服或挑日用品", "icon": "bag", "prompt": "逛街或网购挑一件穿很久的外套时，什么细节最容易让你当场决定买单？", "options": [{"label": "摸上去面料舒服、走线扎实、百搭耐穿，尺码和性价比都经过仔细对比", "weights": {"NS": -3}, "fn": "Si"}, {"label": "第一眼上身质感惊艳、剪裁利落，照镜子瞬间觉得“就是它了”", "weights": {"NS": -2, "JP": -1}, "fn": "Se"}, {"label": "它的设计理念、色彩氛围或小众故事刚好戳中了我理想中的某种气质", "weights": {"NS": 3, "TF": -1}, "fn": "Fi"}, {"label": "想到它能搭出好几种完全不同风格的造型，甚至激发了新的穿搭灵感", "weights": {"NS": 2, "JP": -1}, "fn": "Ne"}]}, {"id": "B17", "axis": "TF", "scene": "朋友深夜找你吐槽", "icon": "heart", "prompt": "好朋友半夜发来一大段语音，气急败坏地吐槽老板或伴侣太离谱，其实你听完觉得朋友自己也有点问题。你会先怎么回？", "options": [{"label": "先站他这边一起吐槽两句，安抚好情绪，至于他自己的问题以后心情好了再委婉提", "weights": {"TF": -3}, "fn": "Fe"}, {"label": "认真听完，直接帮他把整件事拆解成 1、2、3 点，客观指出双方的责任和下一步最优解", "weights": {"TF": 3}, "fn": "Te"}, {"label": "深深理解他此刻的委屈，顺着他的感受聊下去，帮他看清自己内心真正想要什么", "weights": {"TF": -3, "NS": 1}, "fn": "Fi"}, {"label": "先问一句“你现在是想让我陪你骂两句，还是想听我帮你分析解决办法？”", "weights": {"TF": 2, "NS": 1}, "fn": "Ti"}]}, {"id": "B18", "axis": "TF", "scene": "发现亲近的人说错事实", "icon": "scale", "prompt": "饭局上，一位关系不错的长辈或朋友兴致勃勃地分享了一个明显违背常识的“伪科学/假新闻”，大家都在附和，你会？", "options": [{"label": "实在憋不住，找个空隙直接把事实和数据纠正出来，不然浑身难受", "weights": {"TF": 3}, "fn": "Ti"}, {"label": "只要不是危及健康安全的大事，就微笑听着顺顺气氛，没必要在饭桌上让人下不来台", "weights": {"TF": -3}, "fn": "Fe"}, {"label": "用开玩笑或“我之前好像看过另一个版本”的柔和方式悄悄点一下，既保面子又留余地", "weights": {"TF": -1, "EI": 1}, "fn": "Fe"}, {"label": "懒得在饭桌上辩论，但如果事关重大，散场后会私下发一篇靠谱资料链接给对方", "weights": {"TF": 2, "EI": -1}, "fn": "Te"}]}, {"id": "B19", "axis": "TF", "scene": "团队分工遇上“老好人”拖后腿", "icon": "briefcase", "prompt": "小组项目快到期了，有位平时人特别好、很照顾大家的队友，负责的核心部分却质量不过关。你的处理细节是？", "options": [{"label": "公私分明，直接指出具体哪几处不达标、需要怎么改，必要时重新调整分工保结果", "weights": {"TF": 3, "JP": 1}, "fn": "Te"}, {"label": "先肯定他的辛苦付出，私下温和沟通问他是不是遇到困难，尽量陪着他一起改好", "weights": {"TF": -3}, "fn": "Fe"}, {"label": "怕伤和气又怕项目挂掉，最后干脆自己熬夜默默把那部分重写/补救完", "weights": {"TF": -2, "EI": -1, "AT": -1}, "fn": "Fi"}, {"label": "把标准和验收清单贴出来，让客观指标说话，减少针对个人的情绪摩擦", "weights": {"TF": 2, "JP": 1}, "fn": "Ti"}]}, {"id": "B20", "axis": "TF", "scene": "吵架时最让你崩溃的点", "icon": "bolt", "prompt": "和亲近的人发生争执时，对方哪一种行为最容易瞬间点燃你的情绪或让你想结束对话？", "options": [{"label": "完全不讲逻辑、偷换概念、拿情绪道德绑架，拒不面对客观事实", "weights": {"TF": 3}, "fn": "Ti"}, {"label": "语气冰冷刻薄、只顾着证明自己“是对的”，完全不在乎我的感受有多受伤", "weights": {"TF": -3}, "fn": "Fi"}, {"label": "情绪失控大喊大叫，让整个场面变得失序、低效、无法推进解决问题", "weights": {"TF": 2, "JP": 1}, "fn": "Te"}, {"label": "冷暴力或刻意破坏彼此好不容易建立的和谐与信任感", "weights": {"TF": -3, "EI": 1}, "fn": "Fe"}]}, {"id": "B21", "axis": "TF", "scene": "收到一份不太喜欢的礼物", "icon": "gift", "prompt": "朋友挑了一件其实不太适合你的礼物送给你，还满怀期待地问“喜不喜欢”，你的微表情和回复通常是？", "options": [{"label": "立刻真诚夸奖他挑礼物的心意和细节，哪怕东西用不上也会好好收着", "weights": {"TF": -3}, "fn": "Fe"}, {"label": "礼貌说谢谢，但脸上很难演得特别夸张，内心已经在评估这东西实际怎么处理", "weights": {"TF": 2, "EI": -1}, "fn": "Ti"}, {"label": "先感谢心意，再坦率幽默地说“下次直接问我清单，省得你白花钱”", "weights": {"TF": 3}, "fn": "Te"}, {"label": "重点完全不在礼物本身，只要想到对方在挑它时想起了我，就已经觉得很感动", "weights": {"TF": -3}, "fn": "Fi"}]}, {"id": "B22", "axis": "TF", "scene": "看社会热点新闻的第一反应", "icon": "news", "prompt": "刷到一个引发全网争议的社会新闻事件，评论区吵成一团，你通常会怎么看这件事？", "options": [{"label": "先找完整时间线、各方证据和利益链条，在事实清晰前绝不轻易站队共情", "weights": {"TF": 3}, "fn": "Ti"}, {"label": "第一时间代入当事人的处境，对弱势一方的遭遇产生强烈的同情或义愤", "weights": {"TF": -3}, "fn": "Fi"}, {"label": "思考背后的制度漏洞、激励机制以及这件事对行业/规则的长期影响", "weights": {"TF": 3, "NS": 2}, "fn": "Te"}, {"label": "关注各方为什么会产生这么大的情绪撕裂，希望看到温和理性的沟通", "weights": {"TF": -2, "NS": 1}, "fn": "Fe"}]}, {"id": "B23", "axis": "TF", "scene": "写邮件/发工作消息的习惯", "icon": "mail", "prompt": "给不太熟的同事或客户发一条需要对方配合的工作消息，发出前你会特别注意什么？", "options": [{"label": "删掉多余废话，用 1/2/3 分点写清背景、诉求和截止时间，越精准高效越好", "weights": {"TF": 3, "JP": 1}, "fn": "Te"}, {"label": "反复检查语气是不是太生硬，专门加上“辛苦啦”“麻烦您”“😊”等缓冲词", "weights": {"TF": -3, "AT": -1}, "fn": "Fe"}, {"label": "确保逻辑严密、没有歧义，避免后面扯皮或来回返工", "weights": {"TF": 2}, "fn": "Ti"}, {"label": "先寒暄关心一句对方最近忙不忙，再自然引出正事，希望合作氛围愉快", "weights": {"TF": -2, "EI": 1}, "fn": "Fe"}]}, {"id": "B24", "axis": "TF", "scene": "评价一个人是否值得深交", "icon": "star", "prompt": "在心里默默给一个新认识的人打分时，哪一条在你这里权重最高？", "options": [{"label": "说话有没有逻辑、做事靠不靠谱、大脑清不清醒", "weights": {"TF": 3}, "fn": "Ti"}, {"label": "人品是否真诚善良、能不能同频共情、相处起来有没有温度", "weights": {"TF": -3}, "fn": "Fi"}, {"label": "言出必行、专业能力强、能互相成就", "weights": {"TF": 2, "JP": 1}, "fn": "Te"}, {"label": "懂不懂照顾别人情绪、在群体里是不是大方体贴", "weights": {"TF": -2, "EI": 1}, "fn": "Fe"}]}, {"id": "B25", "axis": "JP", "scene": "电脑浏览器与桌面现状", "icon": "laptop", "prompt": "诚实看一眼你平时最常用的电脑桌面或浏览器标签页，最接近下面哪幅画面？", "options": [{"label": "桌面图标极少，文件夹按年份/项目分类清晰，浏览器标签超过 8 个就忍不住关掉", "weights": {"JP": 3}, "fn": "Si"}, {"label": "浏览器常年开着 30～80 个标签页不舍得关，觉得“回头还会看”，桌面堆满临时截图", "weights": {"JP": -3, "NS": 1}, "fn": "Ne"}, {"label": "表面看着有点乱，但其实每一堆东西放在哪我都心里有数，别人一帮我整理反而找不到", "weights": {"JP": -2, "NS": -1}, "fn": "Se"}, {"label": "定期大扫除一次，平时会用看板/日历/工具把进行中的任务严格分层管理", "weights": {"JP": 3, "TF": 1}, "fn": "Te"}]}, {"id": "B26", "axis": "JP", "scene": "5 天自由行旅游规划", "icon": "plane", "prompt": "马上要去一个向往已久的城市玩 5 天，出发前一周你通常会做到什么程度？", "options": [{"label": "做好带时间轴、交通换乘、餐厅备选和雨天 Plan B 的详细攻略表，酒店门票全订妥", "weights": {"JP": 3}, "fn": "Te"}, {"label": "只订好往返机票和第一晚酒店，收藏几个想去的点，到了当地睡醒看心情决定去哪", "weights": {"JP": -3}, "fn": "Se"}, {"label": "列好每天必去的 1～2 个核心景点和大致区域，其余时间留白自由探索", "weights": {"JP": 1, "NS": 1}, "fn": "Ni"}, {"label": "出发前一天晚上才开始收拾行李，顺便在去机场的路上搜当地有什么好吃的", "weights": {"JP": -3, "NS": -1}, "fn": "Ne"}]}, {"id": "B27", "axis": "JP", "scene": "面对一周后的截止日期", "icon": "clock", "prompt": "周一接到一项下周一才交的重要任务，你这一周真实的工作曲线最像哪一种？", "options": [{"label": "周一周二就火速拆解推进，周五前彻底做完，留出周末检查缓冲才睡得香", "weights": {"JP": 3}, "fn": "Si"}, {"label": "周一到周五都在“收集灵感/构思”，周六晚上肾上腺素飙升，一口气熬夜冲刺交稿", "weights": {"JP": -3}, "fn": "Ne"}, {"label": "每天稳定推进固定进度块，既不赶夜车也不拖延，精准卡在截止前一天收工", "weights": {"JP": 3, "TF": 1}, "fn": "Te"}, {"label": "中途灵光一现做了一大半，然后又被另一个新点子吸引去优化细节，临交稿还在改", "weights": {"JP": -2, "NS": 2}, "fn": "Ti"}]}, {"id": "B28", "axis": "JP", "scene": "逛超市的真实路线", "icon": "cart", "prompt": "周末去大型超市买日用品，你进门后的行为模式更接近？", "options": [{"label": "照着手机清单直奔目标货架，拿完结账走人，绝不多浪费时间", "weights": {"JP": 3, "NS": -1}, "fn": "Te"}, {"label": "本来只买一瓶洗发水，结果从零食区逛到家居区，结账时抱了一堆计划外的惊喜好物", "weights": {"JP": -3}, "fn": "Se"}, {"label": "按区域从头到尾有条理地逛一圈，顺便补齐家里快用完的常备品", "weights": {"JP": 2, "NS": -1}, "fn": "Si"}, {"label": "边逛边看新奇包装，突然决定今晚尝试做一道从未做过的料理，临时采购食材", "weights": {"JP": -2, "NS": 2}, "fn": "Ne"}]}, {"id": "B29", "axis": "JP", "scene": "原定计划突然被打乱", "icon": "shuffle", "prompt": "你精心安排好的一天行程，中午突然因为下雨或同行者迟到全盘打乱，你当下的真实情绪是？", "options": [{"label": "明显烦躁卡顿，觉得节奏全毁了，必须立刻重新排一个新时间表才能舒服", "weights": {"JP": 3, "AT": -1}, "fn": "Si"}, {"label": "完全无所谓，甚至觉得有点好玩：“那正好，看看附近有什么意外发现！”", "weights": {"JP": -3, "AT": 1}, "fn": "Se"}, {"label": "迅速启动心里早就预备好的备选方案，几乎不耽误核心目标", "weights": {"JP": 2, "AT": 2}, "fn": "Ni"}, {"label": "顺势提议干脆换个完全不同的玩法，把突发意外变成今天的亮点", "weights": {"JP": -2, "NS": 1}, "fn": "Ne"}]}, {"id": "B30", "axis": "JP", "scene": "手机电量与闹钟细节", "icon": "alarm", "prompt": "关于手机充电和早上定闹钟这两个日常微细节，哪一项最戳中你？", "options": [{"label": "电量低于 40% 就开始找充电器；闹钟只定 1～2 个，响了就按计划起床", "weights": {"JP": 3}, "fn": "Si"}, {"label": "经常用到剩 3% 才满屋子找线；闹钟每隔 5 分钟定一排，醒来再看心情赖一会儿", "weights": {"JP": -3}, "fn": "Se"}, {"label": "出门前一定会检查电量、充电宝和钥匙是否带齐，几乎从不临时抓瞎", "weights": {"JP": 3, "AT": -1}, "fn": "Te"}, {"label": "有时熬夜刷东西忘了充电，全靠第二天早上极限快充救命", "weights": {"JP": -2, "NS": 1}, "fn": "Ne"}]}, {"id": "B31", "axis": "JP", "scene": "同时有 3 个想学的爱好", "icon": "layers", "prompt": "最近你同时对摄影、学一门外语、做咖啡产生了兴趣，三个月后最可能发生的是？", "options": [{"label": "挑出最实用/最核心的一个制定打卡计划，先把这一项练到像样再说", "weights": {"JP": 3}, "fn": "Te"}, {"label": "三个都浅尝了一波，买了不少装备，结果半路又被第四个新爱好拐跑了", "weights": {"JP": -3, "NS": 2}, "fn": "Ne"}, {"label": "根据每周心情轮流玩，不给自己设死目标，开心有手感就多玩会儿", "weights": {"JP": -2, "NS": -1}, "fn": "Se"}, {"label": "先研究透三者的投入产出比，排好季度学习顺序，按部就班推进", "weights": {"JP": 3, "NS": 1}, "fn": "Ni"}]}, {"id": "B32", "axis": "JP", "scene": "晚上临睡前的收尾动作", "icon": "moon", "prompt": "忙碌了一天准备睡觉前，你最常出现哪种收尾状态？", "options": [{"label": "把明天要穿的衣服、要带的东西或待办清单心里过一遍，确认稳妥再关灯", "weights": {"JP": 3}, "fn": "Si"}, {"label": "本来打算 11 点睡，结果刷着刷着突然对某个冷知识产生好奇，不知不觉又到凌晨", "weights": {"JP": -3, "NS": 2}, "fn": "Ne"}, {"label": "脑子里复盘今天哪些目标完成了、明天最关键的一件事是什么", "weights": {"JP": 2, "TF": 1}, "fn": "Ni"}, {"label": "困了倒头就睡，明天的事明天醒来再说", "weights": {"JP": -2, "AT": 2}, "fn": "Se"}]}, {"id": "B33", "axis": "AT", "scene": "群里发完消息没人回", "icon": "message", "prompt": "你在几个人或工作群里发了一段自认为挺认真的话，过了 15 分钟居然没人回复，你脑子里会上演什么？", "options": [{"label": "没什么感觉，大家大概在忙，手机一扣该干嘛干嘛", "weights": {"AT": 3}, "fn": "Te"}, {"label": "忍不住点开重新读三遍自己发的话，怀疑是不是语气太怪、说错话或冷场了", "weights": {"AT": -3}, "fn": "Fe"}, {"label": "有点小尴尬，甚至动了想撤回或者补发一个表情包缓和一下的念头", "weights": {"AT": -3, "TF": -1}, "fn": "Fi"}, {"label": "如果是需要推进的事，过一会儿直接 @ 相关人确认进度，完全不内耗", "weights": {"AT": 3, "JP": 1}, "fn": "Te"}]}, {"id": "B34", "axis": "AT", "scene": "买完大件商品之后", "icon": "tag", "prompt": "花了一笔不小的钱买了手机、电脑或大件家电，下单付款后的几天里，你会干什么？", "options": [{"label": "买定离手直接翻篇，不再看同类竞品的价格和测评，安心享受新东西", "weights": {"AT": 3}, "fn": "Se"}, {"label": "忍不住继续刷测评和比价，生怕发现降价了或者另一款其实更划算", "weights": {"AT": -3}, "fn": "Si"}, {"label": "反复核对参数和退换政策，心里嘀咕自己是不是冲动消费了", "weights": {"AT": -2, "TF": 1}, "fn": "Ti"}, {"label": "买之前已经把功课做透了，下单后对自己的判断非常有底气", "weights": {"AT": 3, "JP": 1}, "fn": "Ni"}]}, {"id": "B35", "axis": "AT", "scene": "演讲/汇报前 5 分钟", "icon": "mic", "prompt": "马上要轮到你上台发言、面试或向大领导汇报，上场前 5 分钟你的真实状态是？", "options": [{"label": "手心冒汗、心跳加速，脑子里把最怕被问到的刁钻问题又焦虑地演练了三遍", "weights": {"AT": -3}, "fn": "Ni"}, {"label": "比较淡定，只要核心逻辑在脑子里，临场发挥就行，出点小口误也能圆回来", "weights": {"AT": 3}, "fn": "Se"}, {"label": "反复检查 PPT 每一页有没有错别字，生怕一个小细节毁掉整体印象", "weights": {"AT": -2, "JP": 1}, "fn": "Si"}, {"label": "有点兴奋甚至跃跃欲试，觉得这是展示自己想法的好舞台", "weights": {"AT": 3, "EI": 2}, "fn": "Te"}]}, {"id": "B36", "axis": "AT", "scene": "聚会散场回家的路上", "icon": "walk", "prompt": "一场多人聚会结束，你独自坐在回家的车上，大脑通常会回放什么？", "options": [{"label": "自动开启“尴尬瞬间回放”：刚才那个玩笑是不是不好笑？我那句话是不是打断别人了？", "weights": {"AT": -3}, "fn": "Fe"}, {"label": "回味好玩的部分，然后迅速切换回自己的世界，根本不纠结细枝末节", "weights": {"AT": 3}, "fn": "Se"}, {"label": "客观复盘今晚认识的新朋友和收获的信息，觉得值不值得下次再来", "weights": {"AT": 2, "TF": 1}, "fn": "Te"}, {"label": "因为刚才消耗了太多社交演技，突然涌上一阵莫名的情绪低落或自我审视", "weights": {"AT": -3, "EI": -2}, "fn": "Fi"}]}, {"id": "B37", "axis": "AT", "scene": "不小心犯了个小低级错误", "icon": "alert", "prompt": "工作或生活中不小心犯了一个不算严重、但被别人看到了的小失误（比如发错文件、叫错名字），你的反应是？", "options": [{"label": "立刻大方道歉补救，笑一笑翻篇，五分钟后就不再往心里去了", "weights": {"AT": 3}, "fn": "Se"}, {"label": "表面说“不好意思”，其实内心尴尬得脚趾抠地，一整天甚至睡前都在反复懊恼", "weights": {"AT": -3}, "fn": "Fi"}, {"label": "迅速查明为什么会出错，设个防呆检查机制避免下次再犯，不陷入情绪自责", "weights": {"AT": 2, "TF": 2}, "fn": "Te"}, {"label": "非常担心对方会不会因此觉得我不专业，接下来几天格外小心翼翼地弥补表现", "weights": {"AT": -3, "JP": 1}, "fn": "Si"}]}, {"id": "B38", "axis": "AT", "scene": "收到老板/老师一句“过来一下”", "icon": "bell", "prompt": "平时没什么交集的上级或老师突然发来一条没有上下文的消息：“有空来我办公室一下。”你走到门口前的内心戏是？", "options": [{"label": "脑子里瞬间闪过 8 种最坏可能，把最近经手的所有事情飞速自查一遍怕出事", "weights": {"AT": -3}, "fn": "Si"}, {"label": "没想那么多，去了就知道是什么事，兵来将挡水来土掩", "weights": {"AT": 3}, "fn": "Se"}, {"label": "冷静推测大概率是某项近期任务的同步，顺手带上笔记本直接过去", "weights": {"AT": 2, "JP": 1}, "fn": "Te"}, {"label": "一边往那走一边琢磨自己最近是不是哪句话得罪了人或哪里做得不够完美", "weights": {"AT": -3, "TF": -1}, "fn": "Fe"}]}, {"id": "B39", "axis": "AT", "scene": "看到同龄人突然大获成功", "icon": "trophy", "prompt": "刷朋友圈看到一个曾经和自己差不多的同学/同事突然升职暴富或拿了大奖，你心底最真实的微反应是？", "options": [{"label": "真心替对方高兴或平静划过，觉得每个人节奏不同，不影响我的步伐", "weights": {"AT": 3}, "fn": "Fi"}, {"label": "先点赞祝福，但心里立刻涌起一阵紧迫感和焦虑，开始反思自己最近是不是太松懈了", "weights": {"AT": -3}, "fn": "Te"}, {"label": "好奇拆解他是怎么做到的，看看有没有可借鉴的路径，心态依然平稳", "weights": {"AT": 2, "TF": 1}, "fn": "Ti"}, {"label": "短暂陷入自我怀疑，觉得自己明明也很努力却还不够好，当晚情绪有点低落", "weights": {"AT": -3, "TF": -1}, "fn": "Fi"}]}, {"id": "B40", "axis": "AT", "scene": "面对一份已经 85 分的成品", "icon": "check", "prompt": "你做的方案、文章或作品已经达到 85 分，足以让别人满意，但离你自己心里完美的 100 分还差一点，你会？", "options": [{"label": "果断交付收工，把剩下的精力留给更有价值的事，不过度完美主义", "weights": {"AT": 3, "TF": 1}, "fn": "Te"}, {"label": "明知道别人看不出来，还是忍不住熬夜反复微调排版和措辞，直到心里那口气顺了", "weights": {"AT": -3, "JP": 1}, "fn": "Si"}, {"label": "交给别人之后，哪怕对方夸很好，自己脑子里依然只盯着那 15 分的瑕疵", "weights": {"AT": -3}, "fn": "Ni"}, {"label": "觉得 85 分已经很不错了，开心收尾去奖励自己吃顿好的", "weights": {"AT": 3, "JP": -1}, "fn": "Se"}]}], "types": {"INTJ": {"name": "架构师", "group": "analysts", "groupName": "分析家", "freq": "7.5%", "traits": ["理性", "独立", "意志坚定"], "stack": ["Ni", "Te", "Fi", "Se"], "tagline": "冷静的长期主义战略家，总能在混沌中一眼看到终局结构。", "habits": ["听别人讲计划时，大脑会自动快进到三年后，并瞬间标出三个最致命的逻辑漏洞", "极度讨厌无意义的寒暄和低效会议，能用 3 行字写清的事绝不打 10 分钟电话", "电脑文件夹和知识库有自己的一套严密体系，对“向来如此”四个字天然过敏", "表面高冷难接近，其实对少数被自己认可的人极度忠诚且护短", "独处时脑内剧场全速运转，常在洗澡或散步时突然把一个复杂难题彻底想通"], "strengths": ["战略视野与系统建模", "高度自律与独立决断", "直击本质的批判思维"], "blindspots": ["容易低估情绪沟通的润滑作用", "对低效或盲从缺乏耐心", "过度追求最优解导致延迟行动"]}, "INTP": {"name": "逻辑学家", "group": "analysts", "groupName": "分析家", "freq": "7.1%", "traits": ["善于分析", "思维独特", "心态开放"], "stack": ["Ti", "Ne", "Si", "Fe"], "tagline": "永不满足的原理拆解者，脑子里随时住着一座百科全书与悖论实验室。", "habits": ["浏览器常年开着 50 个冷知识标签页，本来想查一件事，两小时后在看量子力学史", "在聊天中听到逻辑矛盾会条件反射想纠正，哪怕对方只是在随口抒情", "对“想明白原理”的热情远大于“按流程执行”，一旦彻底搞懂就可能失去动手兴趣", "手机未读消息经常先在通知栏看完，心里已经回复了三遍，实际过了两天才发出去", "外表看似佛系随和，内心其实对思想独立和逻辑自洽有着极高的底线"], "strengths": ["第一性原理深度剖析", "极强的抽象联想与原创力", "客观中立、不易被情绪带偏"], "blindspots": ["容易陷入过度分析与拖延", "忽略日常琐事与截止日期", "安慰他人时容易误入“讲道理模式”"]}, "ENTJ": {"name": "指挥官", "group": "analysts", "groupName": "分析家", "freq": "8.0%", "traits": ["高效", "意志坚强", "有战略眼光"], "stack": ["Te", "Ni", "Se", "Fi"], "tagline": "天生的局势掌控者，把愿景拆成里程碑并带领团队拿下结果。", "habits": ["只要场面陷入混乱或没人拍板，哪怕原本不想管，最后还是会忍不住接手定分工", "看问题天然带“投入产出比”滤镜，最受不了光抱怨却不给解决方案的人", "发工作消息自带 1/2/3 结构与明确 DDL，回复干脆利落不拖泥带水", "面对挫折很少陷入长期内耗，第一反应永远是复盘原因、调整打法、立刻反击", "看似强势严厉，其实非常欣赏有真本事、敢直面辩论的强手"], "strengths": ["极强的目标推进与资源整合", "果断决策与抗压担当", "敏锐识别结构性机会"], "blindspots": ["容易在冲刺时忽略队友的情绪负荷", "对慢节奏或感性犹豫容忍度低", "偶尔因过度掌控而疲惫"]}, "ENTP": {"name": "辩论家", "group": "analysts", "groupName": "分析家", "freq": "5.1%", "traits": ["博学", "思维敏捷", "精力充沛"], "stack": ["Ne", "Ti", "Fe", "Si"], "tagline": "思维跳脱的创意催化剂，最爱用反常规视角撬动固有规则。", "habits": ["明明内心认同对方观点，还是会忍不住站在反方充当“魔鬼代言人”来测试逻辑极限", "聊天时梗密、跳跃极快，能把毫不相干的两个领域瞬间拼接出惊人点子", "同时开着五六个脑洞项目，前期从 0 到 1 极其惊艳，后期枯燥收尾时最容易分心", "面对死板教条的规则，第一反应不是照做，而是研究它的边界和更好玩的替代解法", "擅长用幽默机智化解尴尬，但有时会无意中把辩论当成游戏而忽略对方已经当真"], "strengths": ["闪电般的发散思维与破局力", "极强的学习迁移与辩证能力", "自带活力的即兴沟通魅力"], "blindspots": ["容易三分钟热度、虎头蛇尾", "辩论欲过强易引发不必要摩擦", "对重复性细节维护感到痛苦"]}, "INFJ": {"name": "提倡者", "group": "diplomats", "groupName": "外交家", "freq": "7.6%", "traits": ["洞察力强", "坚守原则", "乐于奉献"], "stack": ["Ni", "Fe", "Ti", "Se"], "tagline": "安静而深邃的灵魂观察者，一边温柔共情世界，一边守护内心秩序。", "habits": ["走进一个场合几分钟内就能看穿谁和谁不对付、谁在强颜欢笑，但通常不动声色", "平时极度温和礼貌、善于倾听，但如果对方反复触碰核心底线，会安静而彻底地“关门”", "经常在深夜思考人生意义与人性复杂，备忘录里藏着许多连最熟的人都没看过的感悟", "很会照顾别人情绪，以至于别人以为你很外向，其实散场后你急需独自彻底静音", "做决定时既要看长远直觉，也要问自己这件事是不是真正有意义、对得起内心"], "strengths": ["穿透表象的人性洞察力", "兼具理想温度与执行韧性", "深度倾听与治愈他人的力量"], "blindspots": ["容易过度吸收他人情绪导致耗竭", "完美主义与自我施压过重", "不善直接表达自身需求"]}, "INFP": {"name": "调停者", "group": "diplomats", "groupName": "外交家", "freq": "11.6%", "traits": ["富有同理心", "创意十足", "心怀理想"], "stack": ["Fi", "Ne", "Si", "Te"], "tagline": "内心宇宙浩瀚的理想主义诗人，忠于真实感受胜过一切外界标准。", "habits": ["戴着耳机听一首歌就能在脑子里演完一整部电影，对文字、色彩和氛围极度敏感", "发完一条普通消息后，如果对方语气少了个波浪号，脑子里已经演完三集自我检讨", "表面看起来好说话、不争不抢，一旦涉及自己深信的价值观却比谁都倔强", "备忘录和收藏夹存满灵感碎片、书摘和突然涌上心头的细腻情绪", "非常讨厌被催促和功利化社交，在完全安全、被理解的小圈子里会变得话痨又有趣"], "strengths": ["深厚真诚的共情与审美创造力", "忠于自我、拒绝盲从的道德定力", "发掘隐藏美好与可能性的天赋"], "blindspots": ["容易过度内耗与情绪化拖延", "对尖锐批评高度敏感", "在落地执行与现实博弈中易退缩"]}, "ENFJ": {"name": "主人公", "group": "diplomats", "groupName": "外交家", "freq": "10.5%", "traits": ["包容开明", "值得信赖", "富有感召力"], "stack": ["Fe", "Ni", "Se", "Ti"], "tagline": "自带光芒的凝聚者，总能看见别人的闪光点并把人群带向更好的地方。", "habits": ["聚会时天然开启“雷达模式”：谁杯子空了、谁被冷落了，你总是最先注意到并自然救场", "发消息很注重语气温度，哪怕拒绝别人也会铺垫得很体贴，尽量不让任何人难堪", "擅长鼓励和启发身边的人，朋友遇到人生低谷时总爱第一时间找你聊一聊", "内心其实很看重目标与规划，不只是热心肠，更是能把大家组织起来干成事的引擎", "常常因为太想让每个人都满意，不知不觉把太多别人的情绪和责任扛在自己肩上"], "strengths": ["卓越的共情领导力与感染力", "敏锐察觉群体动态与成长潜力", "温暖可靠的组织协调能力"], "blindspots": ["容易过度付出而忽略自我边界", "对他人的冷淡或冲突过度在意", "有时会替别人操心过多"]}, "ENFP": {"name": "活动家", "group": "diplomats", "groupName": "外交家", "freq": "11.2%", "traits": ["好奇心强", "热情洋溢", "轻松随和"], "stack": ["Ne", "Fi", "Te", "Si"], "tagline": "热气腾腾的灵感发射机，永远相信下一秒会有意想不到的奇妙际遇。", "habits": ["聊天时眼神发亮、联想飞快，经常聊着 A 突然冒出 B，连陌生人都能和你一见如故", "兴趣列表长得像菜单，摄影、手作、旅行、心理学都想试，热情上来行动力爆棚", "在人群里像小太阳一样活跃，但其实也有突然想躲起来安静发呆的“内向电量谷底”", "最怕一成不变的死板日常，哪怕上下班换一条没走过的小路都能让你开心半天", "做决定很听从内心直觉与热情，讨厌冷冰冰的算计和虚伪的套路"], "strengths": ["无限创意与跨界连接能力", "真诚热情的破冰与鼓舞力", "在变化中保持乐观与弹性"], "blindspots": ["注意力易分散、收尾耐心不足", "容易因兴奋过度承诺过多事项", "情绪起伏较快、怕被琐碎束缚"]}, "ISTJ": {"name": "物流师", "group": "sentinels", "groupName": "守卫者", "freq": "4.4%", "traits": ["自律", "责任心强", "井井有条"], "stack": ["Si", "Te", "Fi", "Ne"], "tagline": "稳如磐石的秩序守护者，答应过的事就一定会按标准、按时交付。", "habits": ["买家具先清点螺丝，做旅行攻略连备选餐厅和交通耗时都提前核实得明明白白", "手机电量低于 40% 就习惯性补电，重要文件永远有清晰命名和备份", "比起花哨的画大饼，你更相信白纸黑字的数据、经过检验的经验和准时履约", "话不多但句句算数，平时不爱张扬，关键时刻往往是整个团队最稳的压舱石", "计划突然被随意改动会让你非常难受，因为你早已把整条链路安排妥当"], "strengths": ["极致的可靠度与执行精度", "冷静务实的事实核查能力", "高度自律与长期积累耐力"], "blindspots": ["对突发变化与模糊规则适应较慢", "表达偏直白、容易被误解为严肃", "偶尔过度依赖既有经验"]}, "ISFJ": {"name": "守护者", "group": "sentinels", "groupName": "守卫者", "freq": "4.7%", "traits": ["乐于助人", "值得信赖", "踏实勤恳"], "stack": ["Si", "Fe", "Ti", "Ne"], "tagline": "细腻温暖的幕后照料者，用不动声色的细节把身边人的生活托得稳稳的。", "habits": ["记得住朋友提过一次的忌口、生日或喜欢的小物件，常常在不经意间送出超贴心的惊喜", "做事极其细心稳妥，交到你手里的任务很少出错，哪怕加班也会把细节打磨到位", "很不擅长开口拒绝别人，哪怕自己已经很累，怕让对方失望还是会先答应下来", "出门包里常备纸巾、创可贴或充电线，总是那个默默把大家照顾周全的人", "面对正面冲突容易紧张内耗，更希望用温和体面的方式维持长久安稳的关系"], "strengths": ["超强的细节记忆与贴心照护力", "踏实可靠、极具责任心的执行力", "营造安全感与和谐氛围的天赋"], "blindspots": ["容易委屈自己、过度迁就他人", "不习惯主动邀功或表达不满", "面对剧烈变动时容易焦虑"]}, "ESTJ": {"name": "管理者", "group": "sentinels", "groupName": "守卫者", "freq": "2.7%", "traits": ["认真敬业", "直率坦诚", "忠诚可靠"], "stack": ["Te", "Si", "Ne", "Fi"], "tagline": "雷厉风行的实干组织者，擅长把松散的想法变成高效运转的秩序。", "habits": ["聚餐点菜、团建分工、项目排期没人牵头时，你三分钟就能把时间地点预算全敲定", "说话直截了当、重点突出，讨厌绕弯子和临阵磨枪的拖延行为", "非常看重规则、契约与效率，说到做到，也期待身边人同样守时守信", "遇到问题第一反应不是感伤，而是立刻排查流程、分配任务、把窟窿补上", "嘴上可能显得严格较真，其实对家人、朋友和团队极度护短有担当"], "strengths": ["极强的现场组织与落地效率", "清晰果断的标准建立与执行力", "坦荡可靠、敢于承担责任"], "blindspots": ["容易显得过于强硬或缺乏弹性", "对感性慢热型同伴耐心不足", "容易把个人标准默认成唯一标准"]}, "ESFJ": {"name": "执政官", "group": "sentinels", "groupName": "守卫者", "freq": "4.1%", "traits": ["尽职尽责", "忠诚可靠", "温暖贴心"], "stack": ["Fe", "Si", "Ne", "Ti"], "tagline": "热情周到的社交粘合剂，让每一个身处其中的人都感到被欢迎与被重视。", "habits": ["群里冷场时你最容易主动接话暖场，朋友发动态也常是第一时间点赞评论的人", "策划聚会、挑礼物、记纪念日样样拿手，特别享受看到大家因为你的安排而开心", "非常在意人际关系的和谐与礼节，收到冷淡回复会忍不住琢磨自己是不是哪里没周到", "做事讲究踏实靠谱，既能热热闹闹拉近距离，也能把具体琐事打理得井井有条", "遇到分歧时倾向于先安抚情绪、寻找共识，最怕气氛僵硬撕破脸"], "strengths": ["极高的社交亲和力与共情行动力", "周全细致的活动与日常统筹", "忠诚温暖、极富团队归属感"], "blindspots": ["容易过度在意他人看法与评价", "面对尖锐批评容易受伤内耗", "为了维系和谐有时难以坚持底线"]}, "ISTP": {"name": "鉴赏家", "group": "explorers", "groupName": "探索者", "freq": "3.6%", "traits": ["观察敏锐", "善于想办法", "灵活变通"], "stack": ["Ti", "Se", "Ni", "Fe"], "tagline": "冷静敏锐的实战故障排除师，越是突发危机越能优雅出手解决。", "habits": ["新设备、家具或软件从来不看厚说明书，上手摸索两分钟就能摸透核心机制", "别人遇事慌成一团时，你反而越冷静，直接抓起工具或找到最省力的捷径把问题修了", "极度珍惜个人空间与自由，讨厌被微管理、被说教或被迫参与无聊的集体客套", "说话惜字如金、直击要害，比起听长篇大道理，你更信亲自试出来的真实反馈", "日常看起来淡定省电，一旦遇上机械、运动、游戏或硬核手工立刻专注力拉满"], "strengths": ["极强的动手排障与危机冷静度", "敏锐的现实观察与高效实用主义", "灵活变通、不被教条束缚"], "blindspots": ["不太擅长表达细腻情感与持续哄人", "对长期固定规划缺乏耐心", "无聊时容易突然失联切换状态"]}, "ISFP": {"name": "冒险家", "group": "explorers", "groupName": "探索者", "freq": "6.2%", "traits": ["富有魅力", "善良温和", "想象力丰富"], "stack": ["Fi", "Se", "Ni", "Te"], "tagline": "低调细腻的生活美学家，用感官、色彩与行动悄悄把日常活成艺术。", "habits": ["对穿搭质感、光线、音乐、咖啡香气等当下感官细节有着天然的好品味", "不喜欢把话说满或强迫别人，习惯用“悄悄帮你做好一件事”代替嘴上表白", "规划表写太死会浑身窒息，旅行和周末都喜欢留足空白，跟着此刻的心情走", "表面温柔佛系、不爱争抢，但内心有非常清晰的喜好边界，不喜欢的事怎么劝都不动", "讨厌被贴标签和高压催促，在自由放松的环境里最容易爆发出惊艳的审美与灵感"], "strengths": ["敏锐独特的审美直觉与表现力", "真诚温和、不评判他人的包容感", "活在当下、捕捉生活微光的能力"], "blindspots": ["面对长期硬性规划容易焦虑拖延", "遇到冲突倾向于默默回避而非摊牌", "容易低估自己的实力与价值"]}, "ESTP": {"name": "企业家", "group": "explorers", "groupName": "探索者", "freq": "1.8%", "traits": ["敢作敢为", "眼光敏锐", "善于交际"], "stack": ["Se", "Ti", "Fe", "Ni"], "tagline": "反应如电的行动派破局者，别人还在开会讨论时你已经下场拿到结果。", "habits": ["谈判、聚会、突发变故全是你的主场，一眼就能读懂现场风向和每个人的真实筹码", "信奉“先干起来再边跑边调”，听半小时纯理论会坐立难安，动手试错一次就全懂了", "买完东西或做完决定绝不回头内耗，错了就认、立马换条路冲，翻篇速度极快", "幽默大胆、能量十足，常是人群里最先提议“走，现在就出发”的那个灵魂人物", "面对枯燥重复的文书和死板流程容易烦躁，但在高风险高回报的实战里如鱼得水"], "strengths": ["超快的临场应变与果敢行动力", "精准捕捉现实机会与社交风向", "极强抗压心态与感染力"], "blindspots": ["容易因追求即时反馈忽略长期隐患", "说话直率有时无意刺痛敏感者", "对细节耐心和条框约束耐受度低"]}, "ESFP": {"name": "表演者", "group": "explorers", "groupName": "探索者", "freq": "4.0%", "traits": ["积极乐观", "行动派", "亲和力强"], "stack": ["Se", "Fi", "Te", "Ni"], "tagline": "把每一天都过成现场直播的快乐引擎，用真诚与活力点亮整个房间。", "habits": ["哪里有好吃的、好玩的、好看的新店，你总是最先发现并立刻拉上朋友去打卡的人", "逛超市本来只买一瓶水，最后抱着一堆好看的新奇零食开心结账，讲究的就是当下快乐", "天生自带亲和力与幽默感，能用最自然的方式化解冷场，让身边人跟着轻松大笑", "对朋友极度仗义热情，看不得身边人难过，会直接拉你出门吃顿好的把烦恼吹散", "最怕枯燥漫长的抽象说教和死气沉沉的氛围，在真实互动与体验里学习最快"], "strengths": ["极具感染力的乐观活力与亲和力", "敏锐的审美体验与当下行动力", "真诚暖心、快速拉近人际距离"], "blindspots": ["容易冲动消费或忽略长期规划", "面对冰冷批评或冲突时容易逃避", "在枯燥重复任务中难以持续专注"]}}};
+
+    const GROUPS = [
+      { id: "analysts", name: "分析家", sub: "天马行空 (N) + 理性思考 (T)", codes: "INTJ · INTP · ENTJ · ENTP", desc: "理性独立、热衷拆解底层逻辑，很少接受“向来如此”的答案。", color: "var(--grp-analysts)", bg: "var(--grp-analysts-bg)", on: "var(--grp-analysts-on)" },
+      { id: "diplomats", name: "外交家", sub: "天马行空 (N) + 情感细腻 (F)", codes: "INFJ · INFP · ENFJ · ENFP", desc: "共情敏锐、心怀理想，比起表面寒暄更渴望真正走心的深谈。", color: "var(--grp-diplomats)", bg: "var(--grp-diplomats-bg)", on: "var(--grp-diplomats-on)" },
+      { id: "sentinels", name: "守卫者", sub: "求真务实 (S) + 运筹帷幄 (J)", codes: "ISTJ · ISFJ · ESTJ · ESFJ", desc: "务实可靠、注重秩序与细节，遇到必须办妥的事大家都放心交给他们。", color: "var(--grp-sentinels)", bg: "var(--grp-sentinels-bg)", on: "var(--grp-sentinels-on)" },
+      { id: "explorers", name: "探索者", sub: "求真务实 (S) + 随机应变 (P)", codes: "ISTP · ISFP · ESTP · ESFP", desc: "在实践中快速学习、临场反应敏捷，喜欢亲自动手和鲜活体验。", color: "var(--grp-explorers)", bg: "var(--grp-explorers-bg)", on: "var(--grp-explorers-on)" }
+    ];
+
+    const AXIS_META = {
+      EI: { title: "能量来源", leftCode: "E", leftName: "外向", rightCode: "I", rightName: "内向", color: "#2B729E" },
+      NS: { title: "心智模式", leftCode: "N", leftName: "天马行空", rightCode: "S", rightName: "求真务实", color: "#C68A15" },
+      TF: { title: "决策天性", leftCode: "T", leftName: "理性思考", rightCode: "F", rightName: "情感细腻", color: "#2D8A5B" },
+      JP: { title: "应对方式", leftCode: "J", leftName: "运筹帷幄", rightCode: "P", rightName: "随机应变", color: "#7B4BB7" },
+      AT: { title: "身份特征", leftCode: "A", leftName: "自信果断", rightCode: "T", rightName: "情绪易波动", color: "#D15353" }
+    };
+
+    const FN_LABELS = {
+      Ni: "Ni 内倾直觉 · 终局洞察",
+      Ne: "Ne 外倾直觉 · 发散脑洞",
+      Si: "Si 内倾实感 · 经验秩序",
+      Se: "Se 外倾实感 · 当下行动",
+      Ti: "Ti 内倾思考 · 原理自洽",
+      Te: "Te 外倾思考 · 高效推进",
+      Fi: "Fi 内倾情感 · 价值坚守",
+      Fe: "Fe 外倾情感 · 群体共情"
+    };
+
+    const LIKERT_OPTS = [
+      { val: 3, label: "非常同意", sz: "sz-lg", cls: "c-agree" },
+      { val: 2, label: "比较同意", sz: "sz-md", cls: "c-agree" },
+      { val: 1, label: "略微同意", sz: "sz-sm", cls: "c-agree" },
+      { val: 0, label: "中立 / 视情况", sz: "sz-xs", cls: "c-neutral" },
+      { val: -1, label: "略微不认同", sz: "sz-sm", cls: "c-disagree" },
+      { val: -2, label: "比较不认同", sz: "sz-md", cls: "c-disagree" },
+      { val: -3, label: "非常不认同", sz: "sz-lg", cls: "c-disagree" }
+    ];
+
+    const state = {
+      view: "home",
+      mode: "full",
+      autoNext: true,
+      questions: [],
+      answers: {},
+      idx: 0,
+      atlasFilter: "all",
+      lastResult: null
+    };
+
+    let autoTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function groupMeta(groupId) {
+      return GROUPS.find(g => g.id === groupId) || GROUPS[0];
+    }
+
+    function avatarSvg(code, groupId) {
+      const g = groupMeta(groupId);
+      const seed = code.split("").reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+      const rot = (seed % 4) * 15 - 20;
+      const shapeMap = {
+        analysts: `<polygon points="85,26 134,116 36,116" fill="${g.color}" opacity="0.22"/><polygon points="85,40 122,110 48,110" fill="${g.color}"/><circle cx="85" cy="82" r="14" fill="${g.bg}"/>`,
+        diplomats: `<circle cx="70" cy="80" r="36" fill="${g.color}" opacity="0.88"/><circle cx="102" cy="80" r="36" fill="${g.color}" opacity="0.45"/><path d="M86 58 Q96 80 86 102 Q76 80 86 58 Z" fill="${g.bg}"/>`,
+        sentinels: `<rect x="42" y="38" width="86" height="86" rx="24" fill="${g.color}" opacity="0.22" transform="rotate(${rot} 85 81)"/><rect x="52" y="48" width="66" height="66" rx="18" fill="${g.color}"/><path d="M70 81 L81 92 L102 70" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+        explorers: `<circle cx="85" cy="81" r="46" fill="${g.color}" opacity="0.2"/><path d="M85 34 L97 65 L130 68 L104 89 L112 122 L85 104 L58 122 L66 89 L40 68 L73 65 Z" fill="${g.color}"/>`
+      };
+      return `<svg viewBox="0 0 170 165" role="img" aria-label="${code} 几何徽章">
+        <rect x="8" y="8" width="154" height="149" rx="34" fill="${g.bg}"/>
+        ${shapeMap[groupId] || shapeMap.analysts}
+        <text x="85" y="145" text-anchor="middle" font-size="14" font-weight="900" fill="${g.on}" letter-spacing="1">${code}</text>
+      </svg>`;
+    }
+
+    function switchView(name) {
+      state.view = name;
+      ["Home", "Quiz", "Result", "Atlas"].forEach(v => {
+        document.getElementById("view" + v).classList.toggle("hidden", v.toLowerCase() !== name);
+      });
+      document.getElementById("navHomeBtn").className = "pill-btn " + (name === "home" ? "tonal" : "outlined");
+      document.getElementById("navAtlasBtn").className = "pill-btn " + (name === "atlas" ? "tonal" : "outlined");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function buildQuestionSet(mode) {
+      const axes = ["EI", "NS", "TF", "JP", "AT"];
+      const scaleTagged = DATA.scale.map(q => ({ ...q, kind: "scale" }));
+      const behTagged = DATA.behavior.map(q => ({ ...q, kind: "behavior" }));
+
+      if (mode === "behavior") {
+        // 5 per axis = 25 high-signal behavioral detail scenarios, interleaved across axes
+        const buckets = axes.map(ax => behTagged.filter(q => q.axis === ax).slice(0, 5));
+        const list = [];
+        for (let i = 0; i < 5; i++) {
+          for (const b of buckets) if (b[i]) list.push(b[i]);
+        }
+        return list;
+      }
+      if (mode === "hybrid") {
+        // 4 balanced scale (2 positive + 2 reverse) + 4 behavior per axis = 40 questions
+        const list = [];
+        for (let i = 0; i < 4; i++) {
+          for (const ax of axes) {
+            const sq = scaleTagged.filter(q => q.axis === ax)[i];
+            const bq = behTagged.filter(q => q.axis === ax)[i];
+            if (sq) list.push(sq);
+            if (bq) list.push(bq);
+          }
+        }
+        return list;
+      }
+      if (mode === "scale60") {
+        const list = [];
+        for (let i = 0; i < 12; i++) {
+          for (const ax of axes) {
+            const sq = scaleTagged.filter(q => q.axis === ax)[i];
+            if (sq) list.push(sq);
+          }
+        }
+        return list;
+      }
+      // full 100 questions: all 60 scale + all 40 behavior interleaved cleanly
+      const list = [];
+      for (let i = 0; i < 12; i++) {
+        for (const ax of axes) {
+          const sq = scaleTagged.filter(q => q.axis === ax)[i];
+          if (sq) list.push(sq);
+          if (i < 8) {
+            const bq = behTagged.filter(q => q.axis === ax)[i];
+            if (bq) list.push(bq);
+          }
+        }
+      }
+      return list;
+    }
+
+    function startQuiz() {
+      state.questions = buildQuestionSet(state.mode);
+      state.answers = {};
+      state.idx = 0;
+      const modeNames = { full: "100 题完整全库版", scale60: "60 题经典量表版", hybrid: "40 题双轨快速版", behavior: "25 题纯行为细节版" };
+      document.getElementById("quizModeLabel").textContent = modeNames[state.mode];
+      switchView("quiz");
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const q = state.questions[state.idx];
+      const total = state.questions.length;
+      const answeredCount = Object.keys(state.answers).length;
+      const pct = Math.round((answeredCount / total) * 100);
+
+      document.getElementById("quizStepBadge").textContent = `${state.idx + 1} / ${total}`;
+      document.getElementById("quizModuleBadge").textContent = q.kind === "scale" ? "7 级特质量表" : "真实行为细节";
+      document.getElementById("quizProgFill").style.width = `${pct}%`;
+      document.getElementById("answeredCountLabel").textContent = `已答 ${answeredCount} / ${total}`;
+
+      const stage = document.getElementById("quizStage");
+      const currentAns = state.answers[q.id];
+
+      if (q.kind === "scale") {
+        const cap = currentAns !== undefined ? (LIKERT_OPTS.find(o => o.val === currentAns)?.label || "") : "点击下方圆点选择符合程度";
+        stage.innerHTML = `
+          <div class="q-meta">
+            <span class="scene-pill">量表维度 · ${AXIS_META[q.axis].title}</span>
+            <span style="font-size:0.78rem;font-weight:700;color:var(--md-on-surface-variant);">${q.tag}</span>
+          </div>
+          <div class="q-text">${q.text}</div>
+          <div class="likert-wrap">
+            <div class="likert-ends-row">
+              <span class="likert-end agree">← 非常同意</span>
+              <span class="likert-end disagree">非常不认同 →</span>
+            </div>
+            <div class="likert-dots">
+              ${LIKERT_OPTS.map(o => `
+                <button type="button" class="likert-btn ${o.sz} ${o.cls} ${currentAns === o.val ? 'selected' : ''}" data-val="${o.val}" aria-label="${o.label}" title="${o.label}"></button>
+              `).join("")}
+            </div>
+            <div class="likert-caption" id="likertCaption">${cap}</div>
+          </div>
+        `;
+        stage.querySelectorAll(".likert-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const val = Number(btn.dataset.val);
+            state.answers[q.id] = val;
+            onAnswerSelected();
+          });
+        });
+      } else {
+        const letters = ["A", "B", "C", "D"];
+        stage.innerHTML = `
+          <div class="q-meta">
+            <span class="scene-pill">生活细节场景 · ${q.scene}</span>
+            <span style="font-size:0.78rem;font-weight:700;color:var(--md-on-surface-variant);">按你真实会干的事选</span>
+          </div>
+          <div class="q-text">${q.prompt}</div>
+          <div class="beh-stack">
+            ${q.options.map((opt, oi) => `
+              <button type="button" class="beh-opt ${currentAns === oi ? 'selected' : ''}" data-opt="${oi}">
+                <span class="beh-letter">${letters[oi]}</span>
+                <span>${opt.label}</span>
+              </button>
+            `).join("")}
+          </div>
+        `;
+        stage.querySelectorAll(".beh-opt").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.answers[q.id] = Number(btn.dataset.opt);
+            onAnswerSelected();
+          });
+        });
+      }
+
+      document.getElementById("prevQBtn").disabled = state.idx === 0;
+      const isLast = state.idx === total - 1;
+      document.getElementById("nextQBtn").classList.toggle("hidden", isLast);
+      document.getElementById("submitQuizBtn").classList.toggle("hidden", !(isLast || answeredCount === total));
+
+      // Render answer sheet
+      const dotsEl = document.getElementById("sheetDots");
+      dotsEl.innerHTML = state.questions.map((item, i) => {
+        const cls = [
+          "sheet-dot",
+          state.answers[item.id] !== undefined ? "answered" : "",
+          i === state.idx ? "current" : ""
+        ].join(" ").trim();
+        return `<button type="button" class="${cls}" data-jump="${i}">${i + 1}</button>`;
+      }).join("");
+      dotsEl.querySelectorAll(".sheet-dot").forEach(d => {
+        d.addEventListener("click", () => {
+          if (autoTimer) clearTimeout(autoTimer);
+          state.idx = Number(d.dataset.jump);
+          renderQuiz();
+        });
+      });
+    }
+
+    function onAnswerSelected() {
+      renderQuiz();
+      if (autoTimer) clearTimeout(autoTimer);
+      if (state.autoNext && state.idx < state.questions.length - 1) {
+        autoTimer = setTimeout(() => {
+          state.idx += 1;
+          renderQuiz();
+        }, 210);
+      }
+    }
+
+    function computeResult() {
+      const axes = ["EI", "NS", "TF", "JP", "AT"];
+      const totalScore = { EI: 0, NS: 0, TF: 0, JP: 0, AT: 0 };
+      const totalMax = { EI: 0, NS: 0, TF: 0, JP: 0, AT: 0 };
+      const scaleScore = { EI: 0, NS: 0, TF: 0, JP: 0, AT: 0 };
+      const scaleMax = { EI: 0, NS: 0, TF: 0, JP: 0, AT: 0 };
+      const behScore = { EI: 0, NS: 0, TF: 0, JP: 0, AT: 0 };
+      const behMax = { EI: 0, NS: 0, TF: 0, JP: 0, AT: 0 };
+      const itemNorms = { EI: [], NS: [], TF: [], JP: [], AT: [] };
+      const fnCounts = { Ni: 0, Ne: 0, Si: 0, Se: 0, Ti: 0, Te: 0, Fi: 0, Fe: 0 };
+
+      for (const q of state.questions) {
+        const ans = state.answers[q.id];
+        if (ans === undefined) continue;
+        if (q.kind === "scale") {
+          const delta = ans * q.dir;
+          totalScore[q.axis] += delta;
+          totalMax[q.axis] += 3;
+          scaleScore[q.axis] += delta;
+          scaleMax[q.axis] += 3;
+          itemNorms[q.axis].push(delta / 3);
+        } else {
+          const chosen = q.options[ans];
+          if (!chosen) continue;
+          if (chosen.fn && fnCounts[chosen.fn] !== undefined) fnCounts[chosen.fn] += 2;
+          const qAxisMax = {};
+          for (const opt of q.options) {
+            for (const [ax, w] of Object.entries(opt.weights)) {
+              qAxisMax[ax] = Math.max(qAxisMax[ax] || 0, Math.abs(w));
+            }
+          }
+          for (const [ax, m] of Object.entries(qAxisMax)) {
+            totalMax[ax] += m;
+            behMax[ax] += m;
+          }
+          for (const [ax, w] of Object.entries(chosen.weights)) {
+            totalScore[ax] += w;
+            behScore[ax] += w;
+            if (qAxisMax[ax] > 0) itemNorms[ax].push(w / qAxisMax[ax]);
+          }
+        }
+      }
+
+      const pct = {};
+      const scalePct = {};
+      const behPct = {};
+      const axisConf = {};
+      const axisConsistency = {};
+
+      for (const ax of axes) {
+        const raw = totalMax[ax] > 0 ? 50 + (totalScore[ax] / totalMax[ax]) * 50 : 50;
+        pct[ax] = Math.max(4, Math.min(96, Math.round(raw)));
+        if (scaleMax[ax] > 0) {
+          scalePct[ax] = Math.max(4, Math.min(96, Math.round(50 + (scaleScore[ax] / scaleMax[ax]) * 50)));
+        }
+        if (behMax[ax] > 0) {
+          behPct[ax] = Math.max(4, Math.min(96, Math.round(50 + (behScore[ax] / behMax[ax]) * 50)));
+        }
+
+        const vals = itemNorms[ax];
+        const n = vals.length || 1;
+        const margin = Math.abs(pct[ax] - 50) / 46;
+        const winSign = pct[ax] >= 50 ? 1 : -1;
+        const aligned = vals.filter(v => (v * winSign) > 0).length;
+        const nonZero = vals.filter(v => v !== 0).length || 1;
+        const consistency = aligned / nonZero;
+        axisConsistency[ax] = Math.round(consistency * 100);
+        const sampleFactor = Math.min(1, 0.72 + (Math.min(n, 20) / 20) * 0.28);
+        const rawConf = (36 + margin * 36 + consistency * 26) * sampleFactor;
+        axisConf[ax] = Math.max(42, Math.min(98, Math.round(rawConf)));
+      }
+
+      const overallConf = Math.round((axisConf.EI + axisConf.NS + axisConf.TF + axisConf.JP) / 4);
+      const avgConsistency = Math.round(axes.reduce((s, a) => s + axisConsistency[a], 0) / axes.length);
+
+      const baseCode =
+        (pct.EI >= 50 ? "E" : "I") +
+        (pct.NS >= 50 ? "N" : "S") +
+        (pct.TF >= 50 ? "T" : "F") +
+        (pct.JP >= 50 ? "J" : "P");
+      const identity = pct.AT >= 50 ? "A" : "T";
+      const fullCode = `${baseCode}-${identity}`;
+
+      const coreAxes = ["EI", "NS", "TF", "JP"];
+      const weakestAx = coreAxes.slice().sort((a, b) => axisConf[a] - axisConf[b])[0];
+      let neighborCode = null;
+      if (axisConf[weakestAx] < 72 || Math.abs(pct[weakestAx] - 50) <= 8) {
+        const idxMap = { EI: 0, NS: 1, TF: 2, JP: 3 };
+        const flipMap = { E: "I", I: "E", N: "S", S: "N", T: "F", F: "T", J: "P", P: "J" };
+        const chars = baseCode.split("");
+        const ci = idxMap[weakestAx];
+        chars[ci] = flipMap[chars[ci]];
+        neighborCode = chars.join("");
+      }
+
+      const profile = DATA.types[baseCode];
+      const stackBonus = [5, 3.5, 2, 1];
+      profile.stack.forEach((f, idx) => {
+        fnCounts[f] = (fnCounts[f] || 0) + stackBonus[idx];
+      });
+
+      return { baseCode, identity, fullCode, profile, pct, scalePct, behPct, axisConf, overallConf, avgConsistency, weakestAx, neighborCode, fnCounts, totalAnswered: state.questions.length };
+    }
+
+    function submitQuiz() {
+      const unansweredIdx = state.questions.findIndex(q => state.answers[q.id] === undefined);
+      if (unansweredIdx !== -1) {
+        state.idx = unansweredIdx;
+        renderQuiz();
+        showToast(`还有未作答的题目，已为你定位到第 ${unansweredIdx + 1} 题`);
+        return;
+      }
+      state.lastResult = computeResult();
+      renderResult(state.lastResult);
+      switchView("result");
+    }
+
+    function renderResult(res) {
+      const g = groupMeta(res.profile.group);
+      const idDesc = res.identity === "A"
+        ? "自信果断型 (-A)：情绪稳定、抗压底气足，做完决定不容易反复内耗。"
+        : "情绪易波动型 (-T)：对细节和他人反馈敏锐，自我要求高、持续追求进步。";
+
+      const axesHtml = ["EI", "NS", "TF", "JP", "AT"].map(ax => {
+        const m = AXIS_META[ax];
+        const leftP = res.pct[ax];
+        const rightP = 100 - leftP;
+        const winLeft = leftP >= 50;
+        const winLabel = winLeft ? `${leftP}% ${m.leftName} (${m.leftCode})` : `${rightP}% ${m.rightName} (${m.rightCode})`;
+        const fillStyle = winLeft
+          ? `left:0;width:${leftP}%;background:${m.color};`
+          : `right:0;width:${rightP}%;background:${m.color};`;
+        return `
+          <div class="axis-item">
+            <div class="axis-labels">
+              <span style="color:${winLeft ? m.color : 'var(--md-on-surface-variant)'}">${m.leftName} (${m.leftCode}) ${leftP}%</span>
+              <span style="color:${!winLeft ? m.color : 'var(--md-on-surface-variant)'}">${rightP}% ${m.rightName} (${m.rightCode})</span>
+            </div>
+            <div class="axis-track"><div class="axis-fill" style="${fillStyle}"></div></div>
+            <div class="axis-sub">
+              <span>${m.title} · <strong style="color:var(--md-on-surface);">置信度 ${res.axisConf[ax]}%</strong></span>
+              <strong>主导倾向：${winLabel}</strong>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Consistency analysis between self-report scale & behavioral details
+      let consistencyHtml = "";
+      const comparedAxes = ["EI", "NS", "TF", "JP", "AT"].filter(ax => res.scalePct[ax] !== undefined && res.behPct[ax] !== undefined);
+      if (comparedAxes.length > 0) {
+        const diffs = comparedAxes.map(ax => ({
+          ax,
+          diff: Math.abs(res.scalePct[ax] - res.behPct[ax]),
+          sLeft: res.scalePct[ax] >= 50,
+          bLeft: res.behPct[ax] >= 50
+        }));
+        const avgSim = Math.round(100 - diffs.reduce((s, d) => s + d.diff, 0) / diffs.length);
+        const flips = diffs.filter(d => d.sLeft !== d.bLeft && d.diff >= 12);
+        if (flips.length > 0) {
+          const f = flips[0];
+          const m = AXIS_META[f.ax];
+          const sPole = f.sLeft ? m.leftName : m.rightName;
+          const bPole = f.bLeft ? m.leftName : m.rightName;
+          consistencyHtml = `
+            <div class="consistency-box">
+              <strong>自评量表 vs. 行为细节一致度：${avgSim}%</strong><br/>
+              发现一个很有意思的反差：在抽象自评量表里你更偏向 <strong>${sPole}</strong>，但在具体生活细节和真实反应中，你其实表现出了更明显的 <strong>${bPole}</strong> 习惯（说明你可能在不同场合切换了社交面具或自我认知与潜意识习惯存在差异）。
+            </div>`;
+        } else {
+          consistencyHtml = `
+            <div class="consistency-box">
+              <strong>自评量表 vs. 行为细节一致度：${avgSim}%（高度自洽）</strong><br/>
+              你对自己的抽象认知与你在真实日常细节（消息习惯、规划风格、冲突反应）里的选择高度吻合，说明这次测出的人格画像非常稳定真实。
+            </div>`;
+        }
+      } else {
+        consistencyHtml = `
+          <div class="consistency-box">
+            <strong>单轨测评模式（${res.totalAnswered} 题）</strong><br/>
+            本次报告基于 ${res.totalAnswered} 题作答计算，题内方向一致度为 <strong>${res.avgConsistency}%</strong>。如果想体验“抽象自评 vs 真实行为细节”双轨反差诊断并获得最高置信度，推荐尝试 100 题完整全库版。
+          </div>`;
+      }
+      const neighborNote = res.neighborCode
+        ? `<div class="consistency-box" style="border-left:4px solid var(--md-primary);"><strong>边缘维度邻近人格提示：</strong>你在 <strong>${AXIS_META[res.weakestAx].title}</strong> 维度置信度相对较低（${res.axisConf[res.weakestAx]}%），说明你在该维度具备较强弹性，<strong>${res.neighborCode}（${DATA.types[res.neighborCode].name}）</strong> 也可能是你在特定情境下的高频表现。</div>`
+        : `<div class="consistency-box" style="border-left:4px solid var(--grp-diplomats);"><strong>人格边界清晰：</strong>四个核心维度的判定置信度均较稳固（整体 ${res.overallConf}%），没有明显摇摆边缘轴，说明你的核心类型归属非常明确。</div>`;
+
+      const maxFn = Math.max(...Object.values(res.fnCounts), 1);
+      const fnHtml = Object.entries(res.fnCounts)
+        .sort((a, b) => b[1] - a[1])
+        .map(([fn, val]) => {
+          const w = Math.round((val / maxFn) * 100);
+          return `
+            <div class="fn-row">
+              <div class="fn-top"><span>${FN_LABELS[fn]}</span><span>${w}%</span></div>
+              <div class="fn-bar"><div class="fn-fill" style="width:${w}%;background:${g.color}"></div></div>
+            </div>`;
+        }).join("");
+
+      const el = document.getElementById("viewResult");
+      el.innerHTML = `
+        <div class="res-hero" style="background:${g.bg};color:${g.on};">
+          <div>
+            <div class="badge-row" style="margin-bottom:10px;">
+              <span class="m3-badge" style="background:${g.color};color:#fff;">${res.profile.groupName}阵营</span>
+              <span class="m3-badge" style="background:color-mix(in srgb, currentColor 14%, transparent);color:inherit;">判定置信度 ${res.overallConf}% · ${res.overallConf >= 80 ? '高置信' : (res.overallConf >= 65 ? '中等置信' : '边缘波动')}</span>
+              <span class="m3-badge" style="background:color-mix(in srgb, currentColor 10%, transparent);color:inherit;">样本频率 ${res.profile.freq}</span>
+            </div>
+            <div class="res-code">${res.fullCode}</div>
+            <div class="res-name">${res.profile.name}</div>
+            <div class="res-tagline">${res.profile.tagline}</div>
+            <div style="margin-top:12px;font-size:0.84rem;font-weight:700;opacity:0.9;">${idDesc}</div>
+            <div class="badge-row" style="margin-top:14px;">
+              ${res.profile.traits.map(t => `<span class="m3-badge" style="background:color-mix(in srgb, currentColor 12%, transparent);color:inherit;">${t}</span>`).join("")}
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;">
+              <button class="pill-btn primary" id="copyResBtn" type="button">复制测评结果</button>
+              <button class="pill-btn tonal" id="retakeBtn" type="button">重新测试</button>
+              <button class="pill-btn outlined" id="goAtlasBtn" type="button" style="border-color:currentColor;color:inherit;">对比 16 型图鉴</button>
+            </div>
+          </div>
+          <div class="res-avatar">${avatarSvg(res.baseCode, res.profile.group)}</div>
+        </div>
+
+        <div class="res-grid">
+          <div class="panel-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <h3>五维人格光谱与置信度</h3>
+              <span class="conf-badge ${res.overallConf >= 80 ? 'high' : (res.overallConf >= 65 ? 'mid' : 'low')}">整体置信度 ${res.overallConf}%</span>
+            </div>
+            <div class="conf-summary-grid">
+              <div class="conf-kpi"><div class="conf-kpi-val">${res.overallConf}%</div><div class="conf-kpi-lbl">综合判定置信度</div></div>
+              <div class="conf-kpi"><div class="conf-kpi-val">${res.avgConsistency}%</div><div class="conf-kpi-lbl">题内作答一致率</div></div>
+              <div class="conf-kpi"><div class="conf-kpi-val">${res.totalAnswered} 题</div><div class="conf-kpi-lbl">有效评估样本量</div></div>
+            </div>
+            <div class="axis-list">${axesHtml}</div>
+            ${neighborNote}
+            ${consistencyHtml}
+          </div>
+
+          <div class="panel-card">
+            <h3>你大概率会干的 5 件日常细节</h3>
+            <div class="habit-list">
+              ${res.profile.habits.map((h, i) => `
+                <div class="habit-item"><span class="habit-num">${i + 1}</span><span>${h}</span></div>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+
+        <div class="res-grid">
+          <div class="panel-card">
+            <h3>荣格八维认知功能倾向（原型栈：${res.profile.stack.join(" → ")}）</h3>
+            <div class="fn-grid">${fnHtml}</div>
+          </div>
+
+          <div class="panel-card">
+            <h3>核心优势与成长盲区</h3>
+            <div class="two-col-mini">
+              <div class="mini-box">
+                <h4>✨ 核心优势</h4>
+                <ul>${res.profile.strengths.map(s => `<li>${s}</li>`).join("")}</ul>
+              </div>
+              <div class="mini-box">
+                <h4>⚠️ 潜在盲区</h4>
+                <ul>${res.profile.blindspots.map(b => `<li>${b}</li>`).join("")}</ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("retakeBtn").addEventListener("click", () => switchView("home"));
+      document.getElementById("goAtlasBtn").addEventListener("click", () => switchView("atlas"));
+      document.getElementById("copyResBtn").addEventListener("click", () => {
+        const summary = `我的 MBTI 行为细节测评结果：${res.fullCode}（${res.profile.name} · 置信度 ${res.overallConf}%）\n` +
+          `能量 ${res.pct.EI >= 50 ? 'E ' + res.pct.EI : 'I ' + (100 - res.pct.EI)}% | 心智 ${res.pct.NS >= 50 ? 'N ' + res.pct.NS : 'S ' + (100 - res.pct.NS)}% | ` +
+          `天性 ${res.pct.TF >= 50 ? 'T ' + res.pct.TF : 'F ' + (100 - res.pct.TF)}% | 应对 ${res.pct.JP >= 50 ? 'J ' + res.pct.JP : 'P ' + (100 - res.pct.JP)}% | ` +
+          `身份 ${res.pct.AT >= 50 ? 'A ' + res.pct.AT : 'T ' + (100 - res.pct.AT)}%\n` +
+          `代表细节：${res.profile.habits[0]}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(summary).then(() => showToast("已复制人格报告摘要")).catch(() => fallbackCopy(summary));
+        } else {
+          fallbackCopy(summary);
+        }
+      });
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); showToast("已复制人格报告摘要"); } catch (e) { showToast("复制失败，请手动截图保存"); }
+      document.body.removeChild(ta);
+    }
+
+    function renderHomeGroups() {
+      const grid = document.getElementById("homeGroupGrid");
+      grid.innerHTML = GROUPS.map(g => `
+        <button type="button" class="grp-card" data-open-grp="${g.id}">
+          <span class="grp-tag" style="background:${g.bg};color:${g.on};">${g.name}</span>
+          <div style="font-weight:800;font-size:0.9rem;">${g.sub}</div>
+          <div class="grp-codes" style="color:${g.color};">${g.codes}</div>
+          <div class="grp-desc">${g.desc}</div>
+        </button>
+      `).join("");
+      grid.querySelectorAll(".grp-card").forEach(card => {
+        card.addEventListener("click", () => {
+          state.atlasFilter = card.dataset.openGrp;
+          renderAtlas();
+          switchView("atlas");
+        });
+      });
+    }
+
+    function renderAtlas() {
+      document.querySelectorAll("#atlasFilters .chip-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.group === state.atlasFilter);
+      });
+      const entries = Object.entries(DATA.types).filter(([_, p]) => state.atlasFilter === "all" || p.group === state.atlasFilter);
+      const grid = document.getElementById("atlasGrid");
+      grid.innerHTML = entries.map(([code, p]) => {
+        const g = groupMeta(p.group);
+        return `
+          <button type="button" class="atlas-card" data-code="${code}">
+            <div class="atlas-top">
+              <div>
+                <div class="atlas-code" style="color:${g.color}">${code}</div>
+                <div style="font-weight:800;font-size:0.95rem;">${p.name}</div>
+              </div>
+              <span class="grp-tag" style="background:${g.bg};color:${g.on};">${p.freq}</span>
+            </div>
+            <div class="badge-row">
+              ${p.traits.map(t => `<span style="font-size:0.72rem;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--md-surface-container-low);color:var(--md-on-surface-variant);">${t}</span>`).join("")}
+            </div>
+            <div class="atlas-habits-preview">“${p.habits[0]}”</div>
+          </button>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".atlas-card").forEach(card => {
+        card.addEventListener("click", () => openTypeModal(card.dataset.code));
+      });
+    }
+
+    function openTypeModal(code) {
+      const p = DATA.types[code];
+      if (!p) return;
+      const g = groupMeta(p.group);
+      const body = document.getElementById("typeModalBody");
+      body.innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:64px;height:64px;">${avatarSvg(code, p.group)}</div>
+            <div>
+              <div style="font-size:1.35rem;font-weight:900;color:${g.color};">${code} · ${p.name}</div>
+              <div style="font-size:0.8rem;color:var(--md-on-surface-variant);font-weight:700;">${p.groupName} · 认知栈 ${p.stack.join(" → ")} · 频率 ${p.freq}</div>
+            </div>
+          </div>
+          <button class="icon-btn" id="closeModalBtn" type="button" aria-label="关闭">✕</button>
+        </div>
+        <div style="font-size:0.9rem;font-weight:700;">${p.tagline}</div>
+        <div style="font-size:0.84rem;font-weight:800;margin-top:2px;">典型会干的 5 件日常细节：</div>
+        <div class="habit-list">
+          ${p.habits.map((h, i) => `<div class="habit-item"><span class="habit-num">${i + 1}</span><span>${h}</span></div>`).join("")}
+        </div>
+        <div class="two-col-mini">
+          <div class="mini-box"><h4>✨ 核心优势</h4><ul>${p.strengths.map(s => `<li>${s}</li>`).join("")}</ul></div>
+          <div class="mini-box"><h4>⚠️ 潜在盲区</h4><ul>${p.blindspots.map(b => `<li>${b}</li>`).join("")}</ul></div>
+        </div>
+      `;
+      document.getElementById("typeModal").classList.remove("hidden");
+      document.getElementById("closeModalBtn").addEventListener("click", () => {
+        document.getElementById("typeModal").classList.add("hidden");
+      });
+    }
+
+    // Wire global events
+    document.getElementById("brandBtn").addEventListener("click", () => switchView("home"));
+    document.getElementById("navHomeBtn").addEventListener("click", () => switchView("home"));
+    document.getElementById("navAtlasBtn").addEventListener("click", () => { renderAtlas(); switchView("atlas"); });
+
+    function updateThemeIcon() {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      document.getElementById("themeIcon").innerHTML = isDark
+        ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>'
+        : '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>';
+    }
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", cur);
+      updateThemeIcon();
+      try { localStorage.setItem("mbti_m3e_theme", cur); } catch (e) {}
+    });
+    document.getElementById("toggleSheetBtn").addEventListener("click", () => {
+      const dots = document.getElementById("sheetDots");
+      const open = dots.classList.toggle("hidden");
+      document.getElementById("toggleSheetBtn").textContent = open ? "展开答题卡 ▾" : "收起答题卡 ▴";
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") document.getElementById("typeModal").classList.add("hidden");
+      if (state.view === "quiz") {
+        if (e.key === "ArrowLeft" && state.idx > 0) { state.idx -= 1; renderQuiz(); }
+        if (e.key === "ArrowRight" && state.idx < state.questions.length - 1) { state.idx += 1; renderQuiz(); }
+      }
+    });
+
+    document.querySelectorAll("#modeStack .mode-card").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.mode = btn.dataset.mode;
+        document.querySelectorAll("#modeStack .mode-card").forEach(b => b.classList.toggle("selected", b === btn));
+      });
+    });
+
+    document.getElementById("startTestBtn").addEventListener("click", startQuiz);
+    document.getElementById("quitQuizBtn").addEventListener("click", () => switchView("home"));
+    document.getElementById("prevQBtn").addEventListener("click", () => {
+      if (state.idx > 0) { state.idx -= 1; renderQuiz(); }
+    });
+    document.getElementById("nextQBtn").addEventListener("click", () => {
+      if (state.idx < state.questions.length - 1) { state.idx += 1; renderQuiz(); }
+    });
+    document.getElementById("submitQuizBtn").addEventListener("click", submitQuiz);
+
+    document.getElementById("autoNextBtn").addEventListener("click", () => {
+      state.autoNext = !state.autoNext;
+      const btn = document.getElementById("autoNextBtn");
+      btn.classList.toggle("on", state.autoNext);
+      btn.textContent = `选完自动下一题：${state.autoNext ? "开" : "关"}`;
+    });
+
+    document.querySelectorAll("#atlasFilters .chip-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.atlasFilter = btn.dataset.group;
+        renderAtlas();
+      });
+    });
+
+    document.getElementById("typeModal").addEventListener("click", (e) => {
+      if (e.target.id === "typeModal") document.getElementById("typeModal").classList.add("hidden");
+    });
+
+    // Init
+    try {
+      const savedTheme = localStorage.getItem("mbti_m3e_theme");
+      if (savedTheme === "dark" || savedTheme === "light") document.documentElement.setAttribute("data-theme", savedTheme);
+    } catch (e) {}
+    updateThemeIcon();
+    renderHomeGroups();
+    renderAtlas();
+  </script>
+</body>
+</html>
