@@ -4,6 +4,30 @@
 
 **在线体验：** <https://next-step-lab.github.io/mbti-personality/>
 
+<!-- repo-metrics:start -->
+<p align="center">
+  <a href="https://github.com/next-step-lab/mbti-personality/releases">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="metrics/downloads-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="metrics/downloads-light.svg">
+      <img alt="Release 附件下载量：共 0 次；尚未发布 Release" src="metrics/downloads-light.svg" height="32">
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/next-step-lab/mbti-personality/stargazers">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="metrics/star-history-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="metrics/star-history-light.svg">
+      <img alt="next-step-lab/mbti-personality 的 Star 增长曲线：当前 1 个 Star，更新于 2027-01-02" src="metrics/star-history-light.svg" width="100%">
+    </picture>
+  </a>
+</p>
+
+<p align="center"><sub>Release 附件下载量与 Star 增长曲线由 GitHub Actions 自动拉取更新 · 更新于 2027-01-02 · <a href="https://github.com/next-step-lab/mbti-personality/releases">Releases</a> · <a href="https://github.com/next-step-lab/mbti-personality/stargazers">Stargazers</a></sub></p>
+<!-- repo-metrics:end -->
+
 ## 功能
 
 - **100 题完整全库版（推荐）**：60 题经典五维 7 级量表 + 40 题真实行为细节
